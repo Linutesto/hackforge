@@ -107,7 +107,7 @@ Framasoft, Yesterweb (apex only).
 | GitHub repo | ✅ **public** — https://github.com/Linutesto/hackforge (v0.1.0 + MCP + waves) |
 | Moltbook agent | ✅ registered as `hackforge` (id 9dd2fd2a…) · ⏳ claim pending Yan's tweet (`antenna-K9XL`) |
 | Telegraph page | ✅ published (zero-auth) · update with wave 2+3 numbers drafted in `research/POSTS.md` (e) |
-| MCP registries | 🔶 all Yan-gated (see below): mcp.so + MCP Market need browser sign-in; official MCP Registry staged — `server.json` validated, `mcp-publisher` installed, GitHub device-auth pending (code 76DB-066D, 25-min window); package decision needed (PyPI publish vs public remote endpoint) |
+| MCP registries | 🔶 all Yan-gated (see below): mcp.so + MCP Market need browser sign-in; official MCP Registry staged — `server.json` validated, `mcp-publisher` installed, fresh device-auth needed (earlier code lapsed); package decision needed (PyPI publish vs public remote endpoint) |
 | Show HN / Lobsters / IndieWeb Discourse | 📝 drafts ready in `research/POSTS.md` (a–c) — **Yan posts these** |
 | x402 well-known fix | ✅ **live** — `a2a.yandesbiens.com/.well-known/x402` → 200 with 3 resources (card-audit, fr-qc, space-boost); x402scan now fans out from endpoint discovery |
 
@@ -136,8 +136,9 @@ Framasoft, Yesterweb (apex only).
 1. Moltbook claim: https://www.moltbook.com/claim/moltbook_claim_SsEepE36yl6MrF2YaOXFJCel1bIh4irF
    (email verify + tweet `I'm claiming my AI agent "hackforge" on @moltbook 🦞 / Verification: antenna-K9XL`
    from @yandesbiens420) → then first post fires (POSTS.md draft d, 5-min math challenge)
-2. Official MCP Registry GitHub device auth: https://github.com/login/device, code **76DB-066D**
-   (25-min window; re-run `~/.local/bin/mcp-publisher login github` if lapsed)
+2. Official MCP Registry GitHub device auth: run `~/.local/bin/mcp-publisher login github`,
+   then immediately go to https://github.com/login/device and authorize the code it prints
+   (~15-min window; the earlier code 76DB-066D lapsed before it was clicked)
 3. x402scan register form: https://www.x402scan.com/resources/register (submit a2a.yandesbiens.com —
    fan-out doc live, auto-adds all 3 endpoints)
 4. mcp.so + mcpmarket.com submissions (free sign-ins, repo https://github.com/Linutesto/hackforge)
