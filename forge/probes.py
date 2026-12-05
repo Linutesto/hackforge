@@ -1,5 +1,6 @@
 """Deterministic probes — no LLM needed. Each returns Finding dicts."""
 import re
+import socket
 from datetime import datetime, timezone
 from urllib.parse import urlparse, urlunparse
 
@@ -44,8 +45,64 @@ REDIRECT_PARAMS = ["next", "url", "redirect", "redirect_uri", "return", "returnT
                    "return_to", "dest", "destination", "goto", "target", "r", "u"]
 
 
+def _gemini_probes(rec) -> list:
+    """Probes for gemini:// capsules. HTTP-specific checks (headers, cookies,
+    forms, redirects, query XSS) don't apply — gemtext is static; instead we
+    probe the capsule surface: size, links, TLS cert, gemtext quality."""
+    out = [F("gmi-surface", "gemini", "info", "Gemini capsule reached over TLS :1965",
+             f"{rec.final_url or rec.url} → {rec.status} text/gemini, "
+             f"{rec.body_len} bytes, {len(rec.links_internal)} internal + "
+             f"{len(rec.links_external)} external links",
+             "fix: n/a — gemini has no headers/cookies; surface is the gemtext itself")]
+    if rec.body_len == 0:
+        out.append(F("gmi-empty", "gemini", "medium", "Empty gemtext body",
+                     "status 20-ish but zero body bytes", "fix: check capsule index"))
+    if rec.body_len > 200_000:
+        out.append(F("gmi-huge", "gemini", "low", "Very large gemtext document",
+                     f"{rec.body_len} bytes — slow for gmi clients",
+                     "fix: split into index + subcapsules"))
+    if not rec.title:
+        out.append(F("gmi-title", "gemini", "low", "No titleable first line",
+                     "first `=>` link / first non-empty line missing",
+                     "fix: start the page with a heading line"))
+    # gemtext hygiene: raw HTML lines leak through some clients
+    html_lines = [l.strip() for l in rec.body.splitlines()
+                  if re.match(r"^\s*</?(?:div|span|p|br|a|img|script|style)\b", l, re.I)]
+    if html_lines:
+        out.append(F("gmi-html", "gemini", "low", "Raw HTML inside gemtext",
+                     f"{len(html_lines)} html-ish lines, e.g. {html_lines[0][:80]!r}",
+                     "fix: keep it pure gemtext"))
+    # TLS cert on the capsule host
+    p = urlparse(rec.final_url or rec.url)
+    host = p.hostname
+    if host:
+        try:
+            import ssl as _ssl
+            ctx = _ssl.create_default_context()
+            with socket.create_connection((host, 1965), timeout=8) as sock:
+                with ctx.wrap_socket(sock, server_hostname=host) as ss:
+                    notafter = ss.getpeercert()["notAfter"]
+                    n = datetime.strptime(nothafter, "%b %d %H:%M:%S %Y %Z").replace(tzinfo=timezone.utc)
+                    days = (n - datetime.now(timezone.utc)).days
+                    if days < 21:
+                        out.append(F("tls-expiry", "tls", "high" if days < 8 else "medium",
+                                     f"gemini TLS cert expires in {days} days",
+                                     f"notAfter {notafter}", "fix: renew cert now"))
+                    elif days < 45:
+                        out.append(F("tls-expiry", "tls", "info",
+                                     f"gemini TLS cert expires in {days} days",
+                                     f"notAfter {notafter}", "fix: renewal window approaching"))
+        except Exception:  # noqa: BLE001, S110
+            out.append(F("gmi-tls", "tls", "info", "Gemini TLS cert unverifiable",
+                         "strict verify failed (self-signed capsule?)",
+                         "fix: fine for gmi; consider a real cert for browsers"))
+    return out
+
+
 def run_probes(rec) -> list:
     """rec: Recon object. Returns list of findings."""
+    if rec.content_type == "text/gemini":
+        return _gemini_probes(rec)
     out = []
     client = httpx.Client(follow_redirects=True, timeout=12.0, headers={"User-Agent": UA})
     base = rec.origin()

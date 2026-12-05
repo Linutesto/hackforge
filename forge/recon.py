@@ -5,6 +5,8 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 
+from . import gemini
+
 UA = "hackforge/0.1 (+local autonomous scan; qwen4 on fedora workstation)"
 WELL_KNOWN = [
     "robots.txt",
@@ -143,7 +145,54 @@ def _parse_cookies(resp: httpx.Response) -> list:
     return out
 
 
+def _recon_gemini(url: str, timeout: float) -> Recon:
+    """gemini:// target: fetch the capsule over TLS :1965 and build a Recon
+    whose body is gemtext. No headers/cookies/forms on gemini — the HTTP-only
+    probes degrade gracefully on those empties."""
+    r = gemini.fetch(url, timeout=max(timeout, 10.0))
+    rec = Recon(url=url, status=r.status, final_url=r.final_url or url,
+                content_type="text/gemini")
+    rec.server = urlparse(r.final_url or url).hostname or ""
+    rec.body = r.body[:400_000]
+    rec.body_len = len(r.body)
+    rec.elapsed_ms = r.elapsed_ms
+    if r.error:
+        rec.title = f"[gemini error] {r.error[:80]}"
+        return rec
+    # title: first `=> ` link label, else first non-empty line
+    title = ""
+    for line in r.body.splitlines():
+        s = line.strip()
+        if s.startswith("=>"):
+            parts = s.split(None, 1)
+            if len(parts) > 1 and parts[1].strip():
+                title = parts[1].strip()
+                break
+            continue
+        if s:
+            title = s
+            break
+    rec.title = title[:200]
+    # links: `=> url label` — internal same-host paths vs external origins
+    internal, external = set(), set()
+    base_host = urlparse(r.final_url or url).netloc
+    for target, label in gemini.links(r.body, r.final_url or url):
+        p = urlparse(target)
+        if p.scheme == "gemini://":
+            if p.netloc == base_host:
+                internal.add(target)
+            else:
+                external.add(f"{p.scheme}://{p.netloc}/")
+        else:  # gemtext may link out to plain web too
+            external.add(f"{p.scheme}://{p.netloc}/")
+    rec.links_internal = sorted(internal)[:60]
+    rec.links_external = sorted(external)[:60]
+    return rec
+
+
 def recon(url: str, timeout: float = 15.0) -> Recon:
+    if url.startswith("gemini://"):
+        return _recon_gemini(url, timeout)
     if not re.match(r"^https?://", url):
         url = "https://" + url
     rec = Recon(url=url)

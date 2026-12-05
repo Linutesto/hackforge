@@ -18,6 +18,9 @@ Reply with ONLY a JSON array (no prose), 3 to 6 items:
 
 Snippet rules:
 - Available prelude: TARGET, FINAL_URL, RECON (dict), httpx, json, re, os, sys, ev()
+- If the target is gemini:// (RECON content_type text/gemini): httpx can't speak
+  gemini — use `socket` + `ssl` (port 1965, send URL + CRLF, read until EOF,
+  parse the 2-digit status yourself).
 - ev(line) prints evidence prefixed "EV:". Use ev() for anything conclusive.
 - Snippet must not crash on unexpected shapes; wrap risky bits in try/except.
 - No external files, no input(), network only to TARGET's origin (plus one control host if needed).

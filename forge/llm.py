@@ -10,7 +10,7 @@ MODEL = os.environ.get("FORGE_MODEL", "qwen4")
 
 
 def ask(system: str, user: str, max_tokens: int = 1600, temperature: float = 0.4,
-        timeout: int = 300) -> str:
+        timeout: int = 900) -> str:
     payload = {
         "model": MODEL,
         "messages": [
@@ -66,7 +66,7 @@ def _extract_json(text: str):
 
 
 def ask_json(system: str, user: str, max_tokens: int = 2400, temperature: float = 0.3,
-             timeout: int = 300):
+             timeout: int = 900):
     """Ask and parse JSON; raises ValueError if unparseable."""
     out = ask(system, user, max_tokens=max_tokens, temperature=temperature, timeout=timeout)
     data = _extract_json(out)

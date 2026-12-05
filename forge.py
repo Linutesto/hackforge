@@ -54,7 +54,8 @@ def _tool_patrol(args):
               f"{len(r.findings)} findings, "
               f"{sum(1 for a in r.attacks if a.get('verdict') == 'REPRODUCED')} reproduced",
               file=sys.stderr)
-    s = runner.patrol(limit_targets=args.limit, do_attack=not args.no_attack)
+    s = runner.patrol(limit_targets=args.limit, do_attack=not args.no_attack,
+                      seed_file=getattr(args, "seeds", runner.SEEDS))
     print(json.dumps(s, indent=1))
 
 
@@ -131,7 +132,7 @@ def _cmd_patrol(args):
         if r.report:
             print(f"        → {r.report}", file=sys.stderr)
     s = runner.patrol(limit_targets=args.limit, do_attack=not args.no_attack,
-                      on_progress=prog)
+                      seed_file=args.seeds, on_progress=prog)
     print(f"\npatrol done: {s['scanned']} targets, {s['total_findings']} findings, "
           f"{s['reproduced']} reproduced, avg score {s['avg_score']}")
     if s["aggregate"]:
@@ -166,6 +167,8 @@ def main():
 
     s = sub.add_parser("patrol", help="autonomous scan+discover wave")
     s.add_argument("--limit", type=int, default=8)
+    s.add_argument("--seeds", default=runner.SEEDS,
+                   help="seed file, one URL per line (default: targets/seed.txt)")
     s.add_argument("--no-attack", action="store_true")
     s.set_defaults(fn=_cmd_patrol)
 

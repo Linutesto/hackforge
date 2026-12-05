@@ -137,7 +137,7 @@ def chat_completions(body: dict) -> dict:
             if body.get("tool_choice"):
                 payload["tool_choice"] = body["tool_choice"]
         try:
-            r = httpx.post(LLM_URL, json=payload, timeout=300)
+            r = httpx.post(LLM_URL, json=payload, timeout=900)
             r.raise_for_status()
             data = r.json()
         except Exception as e:  # noqa: BLE001 — degrade gracefully if Qwen4 is down
@@ -183,7 +183,7 @@ def openapi_spec() -> dict:
                      "(recon → probes → Qwen4 attacks → sandbox → reports). "
                      "POST /call runs tools in-process. scan/patrol/attacks are "
                      "SYNCHRONOUS and can take 1-10 minutes — use a generous "
-                     "client timeout (300s+). POST /v1/chat/completions proxies "
+                     "client timeout (900s). POST /v1/chat/completions proxies "
                      "to Qwen4 (:8093) and executes tool calls itself."},
         "servers": [{"url": f"http://127.0.0.1:{PORT}"}],
         "paths": {

@@ -6,3 +6,8 @@
         → /home/yan/hackforge/reports/20261205-1204-fourmilab_ch.md
 [forge] https://agents.md → score 84 · 6 findings · 2 reproduced
         → /home/yan/hackforge/reports/20261205-1206-agents_md.md
+[forge] https://portal.mozz.us/gemini/gemini.circumlunar.space/capcom/ → score 81 · 5 findings · 3 reproduced
+        → /home/yan/hackforge/reports/20261205-1208-portal_mozz_us_gemini_gemini_circumlunar_space_capcom_.md
+
+patrol done: 5 targets, 27 findings, 12 reproduced, avg score 81.8
+aggregate → /home/yan/hackforge/reports/LATEST.md
