@@ -2,3 +2,35 @@
         → /home/yan/hackforge/reports/20261205-1126-yandesbiens_com.md
 [forge] https://a2a.yandesbiens.com → score 78 · 6 findings · 0 reproduced
         → /home/yan/hackforge/reports/20261205-1128-a2a_yandesbiens_com.md
+[forge] https://tikaitok.yandesbiens.com → score 78 · 6 findings · 1 reproduced
+        → /home/yan/hackforge/reports/20261205-1129-tikaitok_yandesbiens_com.md
+[forge] http://textfiles.com → score 68 · 8 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1130-textfiles_com.md
+[forge] https://www.wiby.org → score 75 · 7 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1130-www_wiby_org.md
+[forge] https://www.zoomquilt.org → score 78 · 6 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1130-zoomquilt_org_.md
+[forge] https://www.trypap.com → score 85 · 5 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1131-trypap_com_.md
+[forge] https://theuselessweb.com → score 85 · 5 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1135-theuselessweb_com.md
+[forge] https://pointerpointer.com → score 80 · 6 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1138-pointerpointer_com.md
+[forge] https://www.hackertyper.com → score 0 · 0 findings · 0 reproduced
+[forge] https://httpbin.org → score 78 · 6 findings · 3 reproduced
+        → /home/yan/hackforge/reports/20261205-1141-httpbin_org.md
+[forge] https://quotes.toscrape.com → score 85 · 5 findings · 2 reproduced
+        → /home/yan/hackforge/reports/20261205-1146-quotes_toscrape_com.md
+[forge] https://the-internet.herokuapp.com → score 78 · 6 findings · 2 reproduced
+        → /home/yan/hackforge/reports/20261205-1152-the-internet_herokuapp_com.md
+[forge] http://scanme.nmap.org → score 68 · 8 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1159-scanme_nmap_org.md
+[forge] https://jsonplaceholder.typicode.com → score 78 · 6 findings · 4 reproduced
+        → /home/yan/hackforge/reports/20261205-1202-jsonplaceholder_typicode_com.md
+[forge] https://dummyjson.com → score 88 · 4 findings · 4 reproduced
+        → /home/yan/hackforge/reports/20261205-1204-dummyjson_com.md
+[forge] https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html → score 95 · 3 findings · 4 reproduced
+        → /home/yan/hackforge/reports/20261205-1206-www_w3_org_History_19921103-hypertext_hypertext_WWW_TheProje.md
+
+patrol done: 17 targets, 91 findings, 21 reproduced, avg score 75.8
+aggregate → /home/yan/hackforge/reports/LATEST.md

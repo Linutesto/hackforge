@@ -26,3 +26,10 @@ https://dummyjson.com
 
 # --- Archaeology ---
 https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html
+
+# --- Secret-hunter gems (wave 3, verified 2026-12-05, see research/SECRETS.md) ---
+https://telehack.com
+http://staggeringbeauty.com
+https://fourmilab.ch
+https://agents.md
+https://portal.mozz.us/gemini/gemini.circumlunar.space/capcom/

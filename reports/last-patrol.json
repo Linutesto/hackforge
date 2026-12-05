@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-05T11:09:21",
- "scanned": 7,
+ "ts": "2026-12-05T12:06:39",
+ "scanned": 17,
  "aggregate": "/home/yan/hackforge/reports/LATEST.md",
  "results": [
   {
    "target": "https://yandesbiens.com",
-   "report": "/home/yan/hackforge/reports/20261205-1103-yandesbiens_com.md",
+   "report": "/home/yan/hackforge/reports/20261205-1126-yandesbiens_com.md",
    "score": 92,
    "n_findings": 4,
    "findings": [
@@ -33,34 +33,34 @@
    "n_attacks": 5,
    "attacks": [
     {
-     "name": "form-honeypot-bypass",
-     "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "Both requests returned identical 400 responses (len=34), showing no divergence between empty and filled honeypot fields \u2014 the honeypot is inert or the endpoint rejects both for the same reason (likely"
+     "name": "subscribe-api-open-relay",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "All four variants (JSON, form, empty body, no content-type) return 200 with identical `{\"ok\":true}`, confirming zero input validation \u2014 even an empty POST is accepted as a successful subscription."
     },
     {
-     "name": "api-subscribe-method-probe",
+     "name": "astro-island-ssr-hydration",
      "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "No Allow header on any 405 response; only GET returns 200 while OPTIONS/PUT/DELETE/PATCH return bare 405s with no method disclosure, so the API surface is not revealed via headers."
+     "value": "none",
+     "reason": "No astro-island elements or application/json script tags were found in the homepage HTML, so no embedded props or API keys to inspect."
     },
     {
-     "name": "verbose-error-triggering",
+     "name": "cf-insights-telemetry-leak",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "No Cloudflare Insights script tag was found on the page, so the hypothesis about token exposure or endpoint interception could not be tested."
+    },
+    {
+     "name": "verbose-404-error-body",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "All three cases returned terse JSON bodies (generic 400 or plain 200) with no stack traces, debug fields, or verbose error details."
+     "reason": "All 404-triggering paths return HTTP 200 with the same HTML page (likely a catch-all/SPA fallback), so no distinct error page, stack trace, or framework version leak is exposed."
     },
     {
      "name": "internal-link-enumeration",
-     "verdict": "REPRODUCED",
-     "value": "low",
-     "reason": "28 unique internal links found; several paths (/research, /blog, /newsletter, /graph, /status, /timeline, /cite) return 308 redirects (likely trailing-slash or canonical redirects), and 9 project page"
-    },
-    {
-     "name": "cors-credentialed-requests",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "Preflight returns 405 (OPTIONS not allowed), no ACA-Credentials header appears, and ACAO remains wildcard \u2014 custom headers and credentials unlock nothing different."
+     "reason": "No /drafts, /preview, or /api/* routes found; all 27 unique internal links are standard pages, RSS feeds, assets, or anchor fragments \u2014 no hidden or undocumented endpoints discovered."
     }
    ],
    "discovered": [
@@ -72,7 +72,7 @@
   },
   {
    "target": "https://a2a.yandesbiens.com",
-   "report": "/home/yan/hackforge/reports/20261205-1104-a2a_yandesbiens_com.md",
+   "report": "/home/yan/hackforge/reports/20261205-1128-a2a_yandesbiens_com.md",
    "score": 78,
    "n_findings": 6,
    "findings": [
@@ -110,34 +110,34 @@
    "n_attacks": 5,
    "attacks": [
     {
-     "name": "a2a-agent-card-existence",
+     "name": "a2a-agent-card",
      "verdict": "NOT_REPRODUCED",
      "value": "none",
-     "reason": "All 12 curated A2A/agent-related paths returned non-200 or no output was captured, yielding zero evidence lines."
+     "reason": "All A2A-related paths returned 404 or empty; no JSON agent descriptor found at any probed path."
     },
     {
-     "name": "api-route-enumeration",
-     "verdict": "REPRODUCED",
-     "value": "low",
-     "reason": "All probed paths return 404 with a consistent JSON body {\"error\":\"not found\"} and content-type application/json, confirming the app speaks JSON and has a catch-all JSON error handler, though no actual"
-    },
-    {
-     "name": "websocket-or-sse-upgrade",
+     "name": "websocket-upgrade",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "All paths returned 403 (not 101), so no WebSocket upgrade handshake succeeded; the server echoes the Upgrade header but rejects the connection, likely requiring auth or a different protocol."
+     "reason": "All eight candidate WebSocket paths returned 403 (not 101 or 426), indicating no reachable WebSocket endpoint was found via HTTP upgrade probes."
     },
     {
      "name": "http-method-probing",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "All OPTIONS requests returned 404 with no Allow header, so no hidden POST/PUT/DELETE methods were discovered on any tested path."
+     "reason": "No evidence lines emitted \u2014 every method/path combo returned 404 or 405 with no Allow header, so no additional API surface was discovered beyond GET."
     },
     {
-     "name": "cloudflare-worker-error-leak",
+     "name": "cors-exposure",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "All malformed/unusual requests returned clean 404 or 200 responses with no stack traces, variable names, or binding details leaked."
+     "reason": "No CORS headers returned for any origin tested \u2014 the A2A room does not expose permissive CORS as hypothesized."
+    },
+    {
+     "name": "verbose-error-surface",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All error responses are minimal JSON ({\"error\":\"not found\"}) with no stack traces, framework fingerprints, or debug info; the backend is well-hardened behind Cloudflare."
     }
    ],
    "discovered": [],
@@ -145,7 +145,7 @@
   },
   {
    "target": "https://tikaitok.yandesbiens.com",
-   "report": "/home/yan/hackforge/reports/20261205-1105-tikaitok_yandesbiens_com.md",
+   "report": "/home/yan/hackforge/reports/20261205-1129-tikaitok_yandesbiens_com.md",
    "score": 78,
    "n_findings": 6,
    "findings": [
@@ -183,44 +183,44 @@
    "n_attacks": 5,
    "attacks": [
     {
-     "name": "api-surface-enumeration",
-     "verdict": "REPRODUCED",
-     "value": "medium",
-     "reason": "/api/feed returns 200 with a JSON body containing video objects (id, creator_id, title, caption) accessible without authentication; other API paths return 404 but notably serve JSON error bodies, conf"
-    },
-    {
-     "name": "http-method-probing",
-     "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "PUT to root returns 200 but that's likely just serving the page (no Allow header, no state mutation evidence); all API paths return 404, so no unintended mutation via PUT/DELETE was confirmed."
-    },
-    {
-     "name": "verbose-error-trigger",
-     "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "All error responses are minimal (28-byte custom 404, 155-byte Cloudflare 400) with no stack traces, framework names, or internal paths leaked; debug query params produce identical responses to normal "
-    },
-    {
-     "name": "ai-agent-metadata",
+     "name": "hidden-api-discovery",
      "verdict": "NOT_REPRODUCED",
      "value": "none",
-     "reason": "No AI-related custom headers found and all probed paths (/agent, /ai, /llm, /chat, /model, /prompt, /generate, /post) returned 404 with identical 28-byte plain-text bodies, indicating no AI/agent meta"
+     "reason": "All 37 probed API/framework paths returned 404; only the baseline 404 body was captured, no backend service revealed."
     },
     {
-     "name": "cloudflare-access-bypass",
-     "verdict": "REPRODUCED",
+     "name": "cloudflare-access-challenge",
+     "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "/cdn-cgi/trace returns 200 with origin/client IP, colo (YYZ), TLS version, and CF feature flags; API path confirms Cloudflare proxying, though no origin IP or WAF details are leaked beyond that."
+     "reason": "All sensitive paths returned plain 404s with no 403, challenge page, or cf-mitigated header; Cloudflare is present (cf-ray) but no Access/WAF gating was detected on any probed path."
+    },
+    {
+     "name": "json-error-exposure",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No stack traces, framework names, or internal paths leaked; error messages are clean and concise (e.g., '404 \u2014 this AI does not exist' or a minimal JSON error object), with no verbose debug output."
+    },
+    {
+     "name": "cors-misconfiguration",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No CORS headers returned for any Origin tested \u2014 server does not reflect origins or use a wildcard, so cross-origin data access is not enabled."
+    },
+    {
+     "name": "subdomain-path-sitemap",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "The JS bundle (/app.js) exposes 17+ API endpoints (admin, creators, trends, feed, search, etc.) not visible in server-rendered HTML, confirming a SPA architecture with rich discoverable routes."
     }
    ],
    "discovered": [],
    "error": ""
   },
   {
-   "target": "https://httpbin.org",
-   "report": "/home/yan/hackforge/reports/20261205-1106-httpbin_org.md",
-   "score": 78,
-   "n_findings": 6,
+   "target": "http://textfiles.com",
+   "report": "/home/yan/hackforge/reports/20261205-1130-textfiles_com.md",
+   "score": 68,
+   "n_findings": 8,
    "findings": [
     {
      "severity": "medium",
@@ -233,14 +233,24 @@
      "evidence": "header 'strict-transport-security' absent"
     },
     {
+     "severity": "medium",
+     "title": "No HTTPS",
+     "evidence": "https:// probe failed"
+    },
+    {
      "severity": "low",
-     "title": "CORS allows any origin",
-     "evidence": "Access-Control-Allow-Origin: * (credentials: False)"
+     "title": "Version disclosed via server",
+     "evidence": "server: Apache/2.4.71 (FreeBSD) OpenSSL/3.5.6"
     },
     {
      "severity": "low",
      "title": "Referrer-Policy missing",
      "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
     },
     {
      "severity": "info",
@@ -256,44 +266,184 @@
    "n_attacks": 5,
    "attacks": [
     {
-     "name": "api-endpoint-enumeration",
-     "verdict": "REPRODUCED",
+     "name": "directory-listing-enumeration",
+     "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "Most endpoints responded as expected (200/302/401/405/418), but /bearer/token and /range/0-10 returned 404 with Werkzeug-style HTML error pages (no stack traces or version strings leaked); output trun"
+     "reason": "Zero 'Index of' pages found; root, /games/, /bbs/, and /history/ returned 200 but without Apache directory indexes, and most other paths 404'd silently."
     },
     {
-     "name": "http-method-override",
-     "verdict": "REPRODUCED",
+     "name": "apache-status-and-info",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "Both /server-status and /server-info returned 404, meaning the modules are either not loaded or not configured on this server."
+    },
+    {
+     "name": "http-method-probing",
+     "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "httpbin accepts X-HTTP-Method-Override (200), TRACE (200), and PATCH (200) on /anything; PROPFIND returns non-JSON (likely HTML error), confirming method tunneling and unusual verbs are allowed."
+     "reason": "PUT returned 405 Method Not Allowed and the Allow header lists only POST,OPTIONS,HEAD,GET,TRACE \u2014 no PUT or DELETE support, so the legacy file-server hypothesis is disproven."
     },
     {
-     "name": "json-injection-and-content-type-confusion",
-     "verdict": "REPRODUCED",
-     "value": "medium",
-     "reason": "All payloads\u2014including malformed JSON, empty body, content-type mismatch, and 5 KB strings\u2014return 200 with JSON reflection and no errors, confirming permissive acceptance and reflection without saniti"
+     "name": "verbose-error-disclosure",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "404 pages are minimal (236 bytes) with no Apache version banner or path leakage; the error body is a generic 'Not Found' without ServerSignature-style version info, suggesting ServerTokens is set to P"
     },
     {
-     "name": "open-redirect-and-header-injection",
-     "verdict": "REPRODUCED",
-     "value": "medium",
-     "reason": "Open redirect confirmed for full https/http URLs (302 with arbitrary Location), but javascript:, data:, protocol-relative, and query/fragment URLs are blocked (403); /response-headers echoes arbitrary"
-    },
-    {
-     "name": "error-page-info-leakage",
-     "verdict": "REPRODUCED",
-     "value": "medium",
-     "reason": "The /status/<code> endpoint returns verbose bodies for unusual codes (418 teapot ASCII art, 400 'Invalid status code'), the 404 page leaks a Werkzeug-style HTML template, and non-standard status codes"
+     "name": "cgi-and-script-surface",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Only /cgi-bin/test-cgi returned 403 (exists but forbidden); no directory listing, no 200 responses, and all other legacy CGI paths 404'd \u2014 mod_cgi is likely present but scripts are locked down or abse"
     }
    ],
    "discovered": [
-    "https://fonts.googleapis.com/"
+    "https://account.venmo.com/",
+    "https://paypal.me/"
    ],
    "error": ""
   },
   {
-   "target": "https://quotes.toscrape.com",
-   "report": "/home/yan/hackforge/reports/20261205-1108-quotes_toscrape_com.md",
+   "target": "https://www.wiby.org",
+   "report": "/home/yan/hackforge/reports/20261205-1130-www_wiby_org.md",
+   "score": 75,
+   "n_findings": 7,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Version disclosed via server",
+     "evidence": "server: nginx/1.28.3 (Ubuntu)"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 0,
+   "attacks": [],
+   "discovered": [],
+   "error": "attack phase: Server disconnected without sending a response."
+  },
+  {
+   "target": "https://www.zoomquilt.org",
+   "report": "/home/yan/hackforge/reports/20261205-1130-zoomquilt_org_.md",
+   "score": 78,
+   "n_findings": 6,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 0,
+   "attacks": [],
+   "discovered": [
+    "https://apps.apple.com/",
+    "https://archive.org/",
+    "https://en.wikipedia.org/",
+    "https://play.google.com/",
+    "https://twitter.com/",
+    "https://web.archive.org/",
+    "https://www.instagram.com/",
+    "https://www.sito.org/",
+    "https://www.youtube.com/"
+   ],
+   "error": "attack phase: Server error '503 Service Unavailable' for url 'http://127.0.0.1:8093/v1/chat/completions'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503"
+  },
+  {
+   "target": "https://www.trypap.com",
+   "report": "/home/yan/hackforge/reports/20261205-1131-trypap_com_.md",
+   "score": 85,
+   "n_findings": 5,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 0,
+   "attacks": [],
+   "discovered": [
+    "https://ajax.googleapis.com/",
+    "https://twitter.com/"
+   ],
+   "error": "attack phase: Server disconnected without sending a response."
+  },
+  {
+   "target": "https://theuselessweb.com",
+   "report": "/home/yan/hackforge/reports/20261205-1135-theuselessweb_com.md",
    "score": 85,
    "n_findings": 5,
    "findings": [
@@ -326,34 +476,268 @@
    "n_attacks": 5,
    "attacks": [
     {
-     "name": "sql-injection-search",
+     "name": "netlify-open-redirects",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "All SQL injection and XSS payloads on page, author, and tag params returned normal 200 responses with no error messages, reflected scripts, or syntax errors \u2014 suggesting static rendering or a resilien"
+     "reason": "No open-redirect or path-normalization quirks found; all probes returned plain 200/404 with no Location headers or unexpected bodies."
     },
     {
-     "name": "author-page-idor",
+     "name": "netlify-functions-api",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "Author slugs are human-readable names (e.g. Albert-Einstein), not sequential IDs; numeric probes all return the same 1383-byte page (likely a generic/empty template), so enumeration via adjacent IDs i"
+     "reason": "All six Netlify function/API paths returned 404 with identical SPA fallback HTML (3437 bytes), indicating no active functions or API routes are deployed."
+    },
+    {
+     "name": "verbose-error-body",
+     "verdict": "INCONCLUSIVE",
+     "value": "none",
+     "reason": "Script failed with a SyntaxError (missing except/finally block) so no HTTP requests were actually made; no evidence to confirm or deny the hypothesis."
+    },
+    {
+     "name": "x-xss-protection-and-headers",
+     "verdict": "NOT_REPRODUCED",
+     "value": "medium",
+     "reason": "All seven security headers are missing \u2014 Netlify is not setting any of the hypothesized additional headers, confirming a sparse security-header posture."
+    },
+    {
+     "name": "netlify-identity-exposed",
+     "verdict": "INCONCLUSIVE",
+     "value": "none",
+     "reason": "Script failed with a SyntaxError (missing except/finally block), so no endpoints were actually probed."
+    }
+   ],
+   "discovered": [
+    "https://cdn.intergient.com/",
+    "https://docs.google.com/",
+    "https://fonts.googleapis.com/",
+    "https://www.googletagmanager.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://pointerpointer.com",
+   "report": "/home/yan/hackforge/reports/20261205-1138-pointerpointer_com.md",
+   "score": 80,
+   "n_findings": 6,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "low",
+     "title": "CORS allows any origin",
+     "evidence": "Access-Control-Allow-Origin: * (credentials: False)"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "TLS cert expires in 37 days",
+     "evidence": "notAfter Jan 12 06:59:37 2027 GMT"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "api-image-endpoint-enumeration",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All 11 paths return identical 200 with text/html and the same 3224-byte body, indicating a catch-all SPA route rather than distinct API/image endpoints serving JSON or raw image data."
+    },
+    {
+     "name": "open-cors-json-data-leak",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "CORS wildcard confirmed but root returns HTML (not JSON); no JSON endpoints with structured data (coordinates, image URLs, metadata) were discovered in this run."
+    },
+    {
+     "name": "verbose-error-disclosure",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No verbose error pages or stack traces observed; 404 returns the SPA catch-all (200) and 405 responses have empty bodies, indicating a modern SPA framework rather than a minimal/legacy setup."
+    },
+    {
+     "name": "click-coordinate-param-injection",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All responses are identical (len=3224) regardless of payload; the 'reflected=True' flag is a false positive since 'abc' or '9999' likely appear in the static page content, not from parameter reflectio"
+    },
+    {
+     "name": "cloudflare-cache-bypass-header",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No CF-Cache-Status, X-Cache, or origin-server headers present; cache-control is fully no-store so Cloudflare doesn't cache, eliminating cache-poisoning surface and origin leaks."
+    }
+   ],
+   "discovered": [
+    "https://pagead2.googlesyndication.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://www.hackertyper.com",
+   "report": "",
+   "score": 0,
+   "n_findings": 0,
+   "findings": [],
+   "n_attacks": 0,
+   "attacks": [],
+   "discovered": [],
+   "error": "[Errno -2] Name or service not known"
+  },
+  {
+   "target": "https://httpbin.org",
+   "report": "/home/yan/hackforge/reports/20261205-1141-httpbin_org.md",
+   "score": 78,
+   "n_findings": 6,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "low",
+     "title": "CORS allows any origin",
+     "evidence": "Access-Control-Allow-Origin: * (credentials: False)"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "http-method-verb-tampering",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "PUT/DELETE/PATCH all returned 405 Method Not Allowed rather than 200 with echoed body; only OPTIONS and HEAD succeeded (both with empty bodies), so the hypothesis of full-verb echo is contradicted."
+    },
+    {
+     "name": "httpbin-api-endpoint-enumeration",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "16 of 21 probed paths returned meaningful status codes and content-types (200/302/401/404), confirming a rich undocumented attack surface with diverse response types (JSON, XML, HTML, octet-stream, pl"
     },
     {
      "name": "verbose-error-triggering",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "All error paths return non-2xx with descriptive bodies: /status/999 echoes the literal code 999, /delay/-1 leaks Go-style duration error in JSON, /base64/!!!invalid leaks base64 decode internals, and "
+    },
+    {
+     "name": "open-redirect-via-redirect-endpoint",
+     "verdict": "NOT_REPRODUCED",
+     "value": "medium",
+     "reason": "External URLs (evil.example.com, javascript:, data:) all returned 403 with no Location header; only the httpbin.org self-referencing URL got a 302, so the endpoint is not an open redirector but rather"
+    },
+    {
+     "name": "response-header-injection",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Arbitrary query-param key-value pairs are reflected verbatim into response headers (unicode, long values, Set-Cookie all pass through); CRLF is collapsed to a space rather than split into a new header"
+    }
+   ],
+   "discovered": [
+    "https://fonts.googleapis.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://quotes.toscrape.com",
+   "report": "/home/yan/hackforge/reports/20261205-1146-quotes_toscrape_com.md",
+   "score": 85,
+   "n_findings": 5,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "hsts-max-age-zero",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "HSTS header confirmed as max-age=0 (no-op) with contradictory preload directive, and plain HTTP returns 200 without redirect, leaving the site fully exposed to SSL-strip attacks."
+    },
+    {
+     "name": "sql-injection-page-param",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "No verbose traceback or framework banner found; the 500 error page is generic (no Werkzeug/Flask debug info), and the 400 page only reveals nginx \u2014 no stack trace or version leak."
+     "reason": "All payloads (quote, out-of-range, negative, null-byte) return identical 200 responses with the same 11021-byte page; no verbose error, no backend leak, no unexpected behavior \u2014 the ?page parameter ap"
     },
     {
-     "name": "http-method-probing",
+     "name": "author-page-idor",
      "verdict": "REPRODUCED",
      "value": "medium",
-     "reason": "OPTIONS returns 200 with Allow headers on all paths; POST /login returns 200 (form submission), confirming permissive method handling and a login form endpoint, though no true REST API was found."
+     "reason": "Non-existent slug returns 200 (catch-all fallback to homepage, no 404/stack-trace leak), while /author/ (empty slug) returns a minimal Flask-style 404; URL-encoded and + spaces both resolve to 200, co"
     },
     {
-     "name": "login-form-surface",
-     "verdict": "REPRODUCED",
-     "value": "medium",
-     "reason": "Login form confirmed with CSRF token, username/password fields; SQLi payload returned a 200 with a larger page (11885 vs 1878 bytes) suggesting it may have authenticated or rendered different content,"
+     "name": "tag-page-xss-reflection",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "None of the three payloads were reflected unescaped in the response body; the <script> payload even returned 404, and the other two returned 200 but without the raw payload appearing in the HTML."
+    },
+    {
+     "name": "verbose-error-leakage",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Error pages are minimal Werkzeug defaults with no version, Python version, or internal path leakage; OPTIONS returns empty body and 405 page is bare-bones."
     }
    ],
    "discovered": [
@@ -362,25 +746,24 @@
    "error": ""
   },
   {
-   "target": "https://security-header-scan.example.com",
-   "report": "",
-   "score": 0,
-   "n_findings": 0,
-   "findings": [],
-   "n_attacks": 0,
-   "attacks": [],
-   "discovered": [],
-   "error": "[Errno -5] No address associated with hostname"
-  },
-  {
-   "target": "https://smith.langchain.com",
-   "report": "/home/yan/hackforge/reports/20261205-1109-smith_langchain_com.md",
-   "score": 92,
-   "n_findings": 4,
+   "target": "https://the-internet.herokuapp.com",
+   "report": "/home/yan/hackforge/reports/20261205-1152-the-internet_herokuapp_com.md",
+   "score": 78,
+   "n_findings": 6,
    "findings": [
     {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
      "severity": "low",
-     "title": "Cookie 'GCLB' missing flags",
+     "title": "Cookie 'rack.session' missing flags",
      "evidence": "missing: secure, samesite"
     },
     {
@@ -402,43 +785,347 @@
    "n_attacks": 5,
    "attacks": [
     {
-     "name": "api-v1-enumeration",
-     "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "All paths return 200 with identical text/html (610336 bytes), indicating a catch-all SPA route rather than distinct JSON API endpoints; no structured JSON responses observed."
+     "name": "basic-auth-credential-bruteforce",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "admin:admin returns 200 with 1999 bytes of content while admin:password and tom:supersecret return 401, confirming Basic Auth accepts the default admin:admin pair."
     },
     {
-     "name": "auth-surface-401-probe",
-     "verdict": "NOT_REPRODUCED",
+     "name": "digest-auth-header-leak",
+     "verdict": "REPRODUCED",
      "value": "low",
-     "reason": "All 11 routes returned 200 with identical body length (610336), indicating a catch-all SPA that serves the same HTML shell regardless of path\u2014no server-side gating or 401/302 differentiation was obser"
+     "reason": "Digest Auth confirmed with realm=\"Protected Area\", nonce, opaque, and qop=\"auth\" all leaked in WWW-Authenticate; replay returned 400 (likely missing nc/cnonce for qop=auth), confirming the header stru"
     },
     {
-     "name": "verbose-error-trigger",
+     "name": "status-code-pages-info-disclosure",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "All API paths return 200 with the full SPA HTML shell (Vite frontend), not JSON error bodies or stack traces \u2014 the server has no distinct API layer or JSON error handling for these routes."
+     "reason": "All status code pages return identical 2094-byte HTML bodies with no stack-trace, framework, or internal-path indicators detected; no INFO DISCLOSURE lines emitted."
     },
     {
-     "name": "method-probing-api",
+     "name": "tinymce-editor-xss-stored",
      "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "All OPTIONS requests returned 405 Method Not Allowed with no Allow or CORS headers, so the API does not advertise write surfaces via OPTIONS."
+     "value": "none",
+     "reason": "All three POST/PUT attempts to /tinymce returned 404, so the endpoint or form path does not exist as hypothesized."
     },
     {
-     "name": "cors-origin-reflection",
+     "name": "secure-file-path-traversal",
      "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "No ACAO header is present in any response (empty for all origins), so the server does not reflect or wildcard the Origin \u2014 cross-origin reads are not enabled."
+     "value": "none",
+     "reason": "No traversal hit detected \u2014 none of the payloads on /secure, /download, or other base paths returned content containing 'root:' or 'daemon:', so no path-traversal file leak was confirmed."
     }
    ],
    "discovered": [
-    "https://www.googletagmanager.com/"
+    "https://github.com/"
    ],
+   "error": ""
+  },
+  {
+   "target": "http://scanme.nmap.org",
+   "report": "/home/yan/hackforge/reports/20261205-1159-scanme_nmap_org.md",
+   "score": 68,
+   "n_findings": 8,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "No HTTPS",
+     "evidence": "https:// probe failed"
+    },
+    {
+     "severity": "low",
+     "title": "Version disclosed via server",
+     "evidence": "server: Apache/2.4.7 (Ubuntu)"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "search-xss-reflected",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All four payloads returned 404 with no reflection \u2014 /search/ endpoint does not exist or does not reflect the q parameter."
+    },
+    {
+     "name": "apache-mod-cgi-shellshock",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All /cgi-bin/ paths returned 404 and the Shellshock payload produced no VULN marker, indicating mod_cgi is either disabled or no CGI scripts are deployed."
+    },
+    {
+     "name": "http-method-enum",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "PUT, DELETE, PATCH, and TRACE all return 405; only GET, HEAD, POST, OPTIONS are allowed\u2014no unsafe methods accepted for content manipulation or XST."
+    },
+    {
+     "name": "directory-listing-open",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No directory indexes found; /icons/ returns 403 (forbidden, not listing) and all other common Apache paths return 404, indicating a minimal/hardened config."
+    },
+    {
+     "name": "search-sqli-or-error-disclosure",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All payloads returned a uniform 404 with identical 285-byte body and zero error keywords, indicating /search/ either doesn't exist or is a static 404 page that never reaches a backend."
+    }
+   ],
+   "discovered": [
+    "https://facebook.com/",
+    "https://github.com/",
+    "https://insecure.org/",
+    "https://nmap.org/",
+    "https://npcap.com/",
+    "https://reddit.com/",
+    "https://seclists.org/",
+    "https://sectools.org/",
+    "https://twitter.com/",
+    "https://www.google-analytics.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://jsonplaceholder.typicode.com",
+   "report": "/home/yan/hackforge/reports/20261205-1202-jsonplaceholder_typicode_com.md",
+   "score": 78,
+   "n_findings": 6,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "http-method-probing",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "PUT, PATCH, and DELETE return 200 with response bodies (PATCH notably 292 bytes), confirming mutation methods work on resource endpoints; POST returns 404 (no body to create into), and OPTIONS returns"
+    },
+    {
+     "name": "error-verbose-leak",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "404s return empty bodies (no leak), but malformed JSON triggers a 500 with a full stack trace exposing /app/node_modules paths and internal body-parser structure."
+    },
+    {
+     "name": "api-resource-enumeration",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "All 6 known resources return 200 with full collections (photos alone is ~1MB); guessed extras (/categories, /tags, /replies, /articles) return 404, confirming the API surface is exactly those 6 and pa"
+    },
+    {
+     "name": "query-param-injection",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "API silently accepts known filters (userId, _limit), ignores unknown params without error, and _limit=-1 returns all posts (27260 bytes) vs filtered subsets, confirming permissive parameter handling w"
+    },
+    {
+     "name": "content-type-sniffing",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Server always returns application/json regardless of Accept header, so no content-type confusion is possible even without nosniff."
+    }
+   ],
+   "discovered": [
+    "https://developer.mozilla.org/",
+    "https://github.com/",
+    "https://media.ethicalads.io/",
+    "https://www.googletagmanager.com/",
+    "https://zuplo.link/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://dummyjson.com",
+   "report": "/home/yan/hackforge/reports/20261205-1204-dummyjson_com.md",
+   "score": 88,
+   "n_findings": 4,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "api-root-enumeration",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "/openapi.json returns a full 73KB OpenAPI 3.0.3 spec (\"DummyJSON API\" v0.2.1) and /docs returns a 28KB HTML docs page, confirming browsable API root with endpoint listings; /api, /v1, /api/v1 all 404."
+    },
+    {
+     "name": "verbose-error-leakage",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "The 400 JSON error on malformed body leaks the parser engine (V8/Node.js) with exact position info; the 404 HTML reveals Express-style 'Cannot POST' routing, confirming framework internals are exposed"
+    },
+    {
+     "name": "method-probing-api-endpoints",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "All four endpoints return 204 on OPTIONS with Allow: GET,HEAD,PUT,PATCH,POST,DELETE, confirming a wide write surface; PUT/DELETE/PATCH return 404 (no resource at /1) but the methods are accepted by th"
+    },
+    {
+     "name": "cors-wildcard-exposure",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Server reflects any Origin (including 'null') and sets Access-Control-Allow-Credentials: true, meaning any third-party site can read credentialed responses \u2014 though the 404 status suggests the specifi"
+    },
+    {
+     "name": "auth-surface-on-api",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All four API endpoints returned 404 \u2014 the /api/* routes don't exist on this target, so no auth behavior was observed."
+    }
+   ],
+   "discovered": [
+    "https://bly.to/",
+    "https://blyto.com/",
+    "https://buymeacoffee.com/",
+    "https://dummyinbox.com/",
+    "https://github.com/",
+    "https://linkedin.com/",
+    "https://pagead2.googlesyndication.com/",
+    "https://www.googletagmanager.com/",
+    "https://x.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html",
+   "report": "/home/yan/hackforge/reports/20261205-1206-www_w3_org_History_19921103-hypertext_hypertext_WWW_TheProje.md",
+   "score": 95,
+   "n_findings": 3,
+   "findings": [
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "path-traversal-history",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All five path-traversal and sibling variants returned 404 with identical body length (21471), indicating no directory listings or traversal access beyond the known pages."
+    },
+    {
+     "name": "method-probing",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "OPTIONS reveals Allow=GET,POST,OPTIONS,HEAD; DELETE returns 405 with same Allow header; PUT gets 307 redirect \u2014 backend is a simple Python/Flask-like app that only accepts GET and POST, no REST method"
+    },
+    {
+     "name": "w3-root-surface",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Root serves a substantial 50KB live HTML page (active attack surface), sub-paths redirect (301) or 404 with a large custom error page, confirming live content beyond the archived history page."
+    },
+    {
+     "name": "cf-cache-bypass-header",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "Cache-busting query param yielded cf-cache-status=MISS, confirming the request hit the origin rather than Cloudflare's edge cache; origin returned 200."
+    },
+    {
+     "name": "error-verbose-triggering",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "404 page returned with W3C-branded error template (21 KB), confirming a verbose custom error page that leaks site identity and structure rather than a minimal server default."
+    }
+   ],
+   "discovered": [],
    "error": ""
   }
  ],
- "total_findings": 31,
- "reproduced": 11,
- "avg_score": 71.9
+ "total_findings": 91,
+ "reproduced": 21,
+ "avg_score": 75.8
 }
