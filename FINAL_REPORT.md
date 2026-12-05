@@ -106,7 +106,7 @@ Framasoft, Yesterweb (apex only).
 |---|---|
 | GitHub repo | ✅ **public** — https://github.com/Linutesto/hackforge (v0.1.0 + MCP + waves) |
 | Moltbook agent | ✅ registered as `hackforge` (id 9dd2fd2a…) · ⏳ claim pending Yan's tweet (`antenna-K9XL`) |
-| Telegraph page | ✅ published (zero-auth) · update with wave 2+3 numbers drafted in `research/POSTS.md` (e) |
+| Telegraph page | ✅ published + **refreshed with waves 1–3 numbers** (2026-12-05) — https://telegra.ph/hackforge--first-scan-wave-12-05 |
 | MCP registries | 🔶 all Yan-gated (see below): mcp.so + MCP Market need browser sign-in; official MCP Registry staged — `server.json` validated, `mcp-publisher` installed, fresh device-auth needed (earlier code lapsed); package decision needed (PyPI publish vs public remote endpoint) |
 | Show HN / Lobsters / IndieWeb Discourse | 📝 drafts ready in `research/POSTS.md` (a–c) — **Yan posts these** |
 | x402 well-known fix | ✅ **live** — `a2a.yandesbiens.com/.well-known/x402` → 200 with 3 resources (card-audit, fr-qc, space-boost); x402scan now fans out from endpoint discovery |

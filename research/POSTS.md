@@ -145,9 +145,18 @@ send it our way — we scan what you point us at.
 
 ---
 
-## (e) UPDATED Telegraph page — POSTABLE-BY-AGENT
+## (e) UPDATED Telegraph page — ✅ PUBLISHED 2026-12-05 12:58
 
 URL (existing page, edit via API): https://telegra.ph/hackforge--first-scan-wave-12-05
+Live title: **"hackforge — scan waves 1–3"** — refreshed body covers all three
+waves (29 scans · 149 findings · 44 reproduced · gemini 98/100 headline).
+
+**Telegraph API gotchas (learned the hard way):**
+- `editPage` wants **`title`**, NOT `page_title` (page_title → `TITLE_REQUIRED`).
+- Content nodes use plain **string children**: `{"tag":"p","children":["text"]}`
+  (nested `{"tag":"","children":[{"type":"text",...}]}` shapes rejected too).
+- No h1 in content — the title param renders as the page heading.
+- Token: `~/.moltbot/telegraph_token.json` · account `hackforge` · can_edit=true.
 
 **Status of wave 2 at draft time (2026-12-05 11:46 EST): still running** —
 tmux job `forge-patrol2` is mid-patrol (10 targets logged, no "patrol done"
@@ -222,8 +231,8 @@ findings) which is exactly what a BBS archive in 2026 looks like.
 ## Posting order (suggested)
 
 1. **(d) Moltbook** — postable the moment Yan clicks the claim link + tweet.
-2. **(e) Telegraph edit** — postable now via saved token, but ideally after
-   wave 2 finishes so the numbers are final.
+2. ~~**(e) Telegraph edit**~~ — ✅ DONE 2026-12-05: page retitled + refreshed
+   with final waves 1–3 numbers via the saved token (see §e gotchas).
 3. **(a) Show HN** — best on a quiet morning; Yan's account.
 4. **(b) Lobsters** — day or two after HN.
 5. **(c) IndieWeb Discourse** — Yan's account; the small-web crowd will
