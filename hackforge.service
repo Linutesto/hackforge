@@ -1,0 +1,19 @@
+[Unit]
+Description=hackforge — H4CK1NG suite on local models (dashboard+API :8900)
+After=network-online.target qwen38.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/yan/hackforge
+ExecStart=/usr/bin/python3 /home/yan/hackforge/forge.py serve --port 8900
+Environment=PATH=/home/yan/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=FORGE_LLM=http://127.0.0.1:8093/v1/chat/completions
+Environment=FORGE_MODEL=qwen4
+Restart=on-failure
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target

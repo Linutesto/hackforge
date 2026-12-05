@@ -1,0 +1,16 @@
+[forge] https://yandesbiens.com → score 92 · 4 findings · 1 reproduced
+        → /home/yan/hackforge/reports/20261205-1103-yandesbiens_com.md
+[forge] https://a2a.yandesbiens.com → score 78 · 6 findings · 1 reproduced
+        → /home/yan/hackforge/reports/20261205-1104-a2a_yandesbiens_com.md
+[forge] https://tikaitok.yandesbiens.com → score 78 · 6 findings · 2 reproduced
+        → /home/yan/hackforge/reports/20261205-1105-tikaitok_yandesbiens_com.md
+[forge] https://httpbin.org → score 78 · 6 findings · 5 reproduced
+        → /home/yan/hackforge/reports/20261205-1106-httpbin_org.md
+[forge] https://quotes.toscrape.com → score 85 · 5 findings · 2 reproduced
+        → /home/yan/hackforge/reports/20261205-1108-quotes_toscrape_com.md
+[forge] https://security-header-scan.example.com → score 0 · 0 findings · 0 reproduced
+[forge] https://smith.langchain.com → score 92 · 4 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1109-smith_langchain_com.md
+
+patrol done: 7 targets, 31 findings, 11 reproduced, avg score 71.9
+aggregate → /home/yan/hackforge/reports/LATEST.md

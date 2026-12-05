@@ -1,0 +1,28 @@
+# hackforge seed targets — one URL per line, # comments allowed.
+# Patrol scans these, then discovers external hosts from their links.
+# Verified live 2026-12-05 by the scout (research/WEB_MAP.md).
+
+# --- Ours (dogfood / control group) ---
+https://yandesbiens.com
+https://a2a.yandesbiens.com
+https://tikaitok.yandesbiens.com
+
+# --- Indie / quirky / tiny web ---
+http://textfiles.com
+https://www.wiby.org
+https://www.zoomquilt.org
+https://www.trypap.com
+https://theuselessweb.com
+https://pointerpointer.com
+https://www.hackertyper.com
+
+# --- Classics / test surfaces ---
+https://httpbin.org
+https://quotes.toscrape.com
+https://the-internet.herokuapp.com
+http://scanme.nmap.org
+https://jsonplaceholder.typicode.com
+https://dummyjson.com
+
+# --- Archaeology ---
+https://www.w3.org/History/19921103-hypertext/hypertext/WWW/TheProject.html
