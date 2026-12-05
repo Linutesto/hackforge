@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hackforge"
+version = "0.1.0"
+description = "H4CK1NG suite on local models: scan, discover, sandbox-reproduce attacks, report. CLI + stdio MCP server, 7 forge_* tools."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["httpx"]
+
+[project.urls]
+Repository = "https://github.com/Linutesto/hackforge"
+
+[project.scripts]
+forge = "forge.forge:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["forge"]
+# The CLI lives at repo root as forge.py; ship it inside the package so the
+# `forge` console script resolves to forge.forge:main. targets/seed.txt is
+# found at <site-packages>/targets/seed.txt by forge.runner (HERE = package
+# parent dir), so it must land top-level in the wheel.
+force-include = { "forge.py" = "forge/forge.py", "targets/seed.txt" = "targets/seed.txt" }

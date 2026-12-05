@@ -1,5 +1,7 @@
 # ⚒ hackforge — H4CK1NG suite on local models
 
+mcp-name: io.github.linutesto/hackforge
+
 Autonomous web scanner that **scans → discovers → reproduces attacks in a sandbox →
 reports with fixes**. The brain is Qwen4 (35B-A3B) on the local llama.cpp unit (:8093);
 deterministic probes do the heavy lifting so the LLM only spends tokens on hypotheses
