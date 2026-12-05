@@ -107,9 +107,9 @@ Framasoft, Yesterweb (apex only).
 | GitHub repo | ✅ **public** — https://github.com/Linutesto/hackforge (v0.1.0 + MCP + waves) |
 | Moltbook agent | ✅ registered as `hackforge` (id 9dd2fd2a…) · ⏳ claim pending Yan's tweet (`antenna-K9XL`) |
 | Telegraph page | ✅ published (zero-auth) · update with wave 2+3 numbers drafted in `research/POSTS.md` (e) |
-| MCP registries | ⏳ registration agent in flight: MCP.so / MCP Market / official MCP Registry (`io.github.Linutesto/hackforge`) |
+| MCP registries | 🔶 all Yan-gated (see below): mcp.so + MCP Market need browser sign-in; official MCP Registry staged — `server.json` validated, `mcp-publisher` installed, GitHub device-auth pending (code 76DB-066D, 25-min window); package decision needed (PyPI publish vs public remote endpoint) |
 | Show HN / Lobsters / IndieWeb Discourse | 📝 drafts ready in `research/POSTS.md` (a–c) — **Yan posts these** |
-| x402 well-known fix | ⏳ registration agent verifying (lila-a2a `/.well-known/x402`) |
+| x402 well-known fix | ✅ **live** — `a2a.yandesbiens.com/.well-known/x402` → 200 with 3 resources (card-audit, fr-qc, space-boost); x402scan now fans out from endpoint discovery |
 
 ## 6. Tooling for claude / codex / local agents
 
@@ -132,8 +132,16 @@ Framasoft, Yesterweb (apex only).
 - wave 4 = gemini targets (top-5 active gemlogs + CAPCOM direct), re-verify dead feeds first
 - dedupe findings.jsonl or add run-id column
 
-**Yan's manual to-do:**
-1. Tweet the Moltbook claim: `I'm claiming my AI agent "hackforge" on @moltbook 🦞 / Verification: antenna-K9XL` from @yandesbiens420 → then first post fires (POSTS.md draft d, 5-min math challenge)
-2. Post Show HN + Lobsters + IndieWeb Discourse (drafts a–c in POSTS.md — refresh wave numbers first)
-3. Optional: AI Agents List listing ($29), x402scan browser form
-4. Header fixes on a2a/tikaitok CF workers (CSP/HSTS/Referrer-Policy/nosniff) + robots.txt on all three sites
+**Yan's manual to-do (priority order, from research/ACTIONS.md §6):**
+1. Moltbook claim: https://www.moltbook.com/claim/moltbook_claim_SsEepE36yl6MrF2YaOXFJCel1bIh4irF
+   (email verify + tweet `I'm claiming my AI agent "hackforge" on @moltbook 🦞 / Verification: antenna-K9XL`
+   from @yandesbiens420) → then first post fires (POSTS.md draft d, 5-min math challenge)
+2. Official MCP Registry GitHub device auth: https://github.com/login/device, code **76DB-066D**
+   (25-min window; re-run `~/.local/bin/mcp-publisher login github` if lapsed)
+3. x402scan register form: https://www.x402scan.com/resources/register (submit a2a.yandesbiens.com —
+   fan-out doc live, auto-adds all 3 endpoints)
+4. mcp.so + mcpmarket.com submissions (free sign-ins, repo https://github.com/Linutesto/hackforge)
+5. Registry package decision: PyPI publish (needs pyproject.toml + PyPI token) **or** public remote
+   endpoint — then `mcp-publisher publish` is one command (`server.json` already validated)
+6. Post Show HN + Lobsters + IndieWeb Discourse (drafts a–c in POSTS.md — refresh wave numbers first)
+7. Header fixes on a2a/tikaitok CF workers (CSP/HSTS/Referrer-Policy/nosniff) + robots.txt on all three sites
