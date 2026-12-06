@@ -1,0 +1,43 @@
+[forge] gemini://gemini.circumlunar.space/capcom/ → score 98 · 2 findings · 3 reproduced
+        → /home/yan/hackforge/reports/20261205-1537-gemini___gemini_circumlunar_space_capcom_.md
+[forge] gemini://gemini.tuxmachines.org/ → score 98 · 2 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1547-gemini___gemini_tuxmachines_org_.md
+[forge] gemini://idiomdrottning.org/ → score 98 · 2 findings · 1 reproduced
+        → /home/yan/hackforge/reports/20261205-1559-gemini___idiomdrottning_org_.md
+[forge] gemini://skyjake.fi/gemlog/ → score 98 · 2 findings · 1 reproduced
+        → /home/yan/hackforge/reports/20261205-1608-gemini___skyjake_fi_gemlog_.md
+[forge] gemini://gemi.dev/gemlog/ → score 98 · 2 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1614-gemini___gemi_dev_gemlog_.md
+[forge] gemini://tobykurien.com/ → score 98 · 2 findings · 2 reproduced
+        → /home/yan/hackforge/reports/20261205-1617-gemini___tobykurien_com_.md
+[forge] gemini://rawtext.club/~deerbard/deerlog.gmi → score 98 · 2 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1624-gemini___rawtext_club_~deerbard_deerlog_gmi.md
+[forge] gemini://gemini.cyberbot.space/gemlog/ → score 98 · 2 findings · 1 reproduced
+        → /home/yan/hackforge/reports/20261205-1624-gemini___gemini_cyberbot_space_gemlog_.md
+[forge] gemini://zaibatsu.circumlunar.space/~solderpunk/gemlog/ → score 98 · 2 findings · 4 reproduced
+        → /home/yan/hackforge/reports/20261205-1625-gemini___zaibatsu_circumlunar_space_~solderpunk_gemlog_.md
+[forge] gemini://foo.zone/gemfeed/ → score 98 · 2 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1625-gemini___foo_zone_gemfeed_.md
+[forge] http://motherfuckingwebsite.com → score 71 · 7 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1626-motherfuckingwebsite_com.md
+[forge] https://thebestmotherfucking.website → score 75 · 7 findings · 3 reproduced
+        → /home/yan/hackforge/reports/20261205-1626-thebestmotherfucking_website.md
+[forge] https://eelslap.com → score 78 · 6 findings · 3 reproduced
+        → /home/yan/hackforge/reports/20261205-1626-eelslap_com.md
+[forge] https://binarypiano.com → score 85 · 5 findings · 2 reproduced
+        → /home/yan/hackforge/reports/20261205-1627-binarypiano_com.md
+[forge] https://lobste.rs → score 89 · 5 findings · 2 reproduced
+        → /home/yan/hackforge/reports/20261205-1627-lobste_rs.md
+[forge] https://discourse.indieweb.org → score 78 · 6 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1628-indieweb_org_.md
+[forge] https://www.moltbook.com/skill.md → score 98 · 2 findings · 3 reproduced
+        → /home/yan/hackforge/reports/20261205-1628-www_moltbook_com_skill_md.md
+[forge] https://justine.lol → score 78 · 6 findings · 2 reproduced
+        → /home/yan/hackforge/reports/20261205-1629-jart_dev_.md
+[forge] http://thebestpageintheuniverse.net → score 65 · 9 findings · 0 reproduced
+        → /home/yan/hackforge/reports/20261205-1629-maddox_xmission_com.md
+[forge] https://stallman.org → score 78 · 8 findings · 2 reproduced
+        → /home/yan/hackforge/reports/20261205-1630-stallman_org.md
+
+patrol done: 20 targets, 81 findings, 29 reproduced, avg score 88.8
+aggregate → /home/yan/hackforge/reports/LATEST.md

@@ -1,7 +1,22 @@
 # forge patrol — latest
 
-- [20261205-1158-telehack_com.md](20261205-1158-telehack_com.md) — score 91/100
-- [20261205-1202-www_staggeringbeauty_com_.md](20261205-1202-www_staggeringbeauty_com_.md) — score 71/100
-- [20261205-1204-fourmilab_ch.md](20261205-1204-fourmilab_ch.md) — score 82/100
-- [20261205-1206-agents_md.md](20261205-1206-agents_md.md) — score 84/100
-- [20261205-1208-portal_mozz_us_gemini_gemini_circumlunar_space_capcom_.md](20261205-1208-portal_mozz_us_gemini_gemini_circumlunar_space_capcom_.md) — score 81/100
+- [20261205-1537-gemini___gemini_circumlunar_space_capcom_.md](20261205-1537-gemini___gemini_circumlunar_space_capcom_.md) — score 98/100
+- [20261205-1547-gemini___gemini_tuxmachines_org_.md](20261205-1547-gemini___gemini_tuxmachines_org_.md) — score 98/100
+- [20261205-1559-gemini___idiomdrottning_org_.md](20261205-1559-gemini___idiomdrottning_org_.md) — score 98/100
+- [20261205-1608-gemini___skyjake_fi_gemlog_.md](20261205-1608-gemini___skyjake_fi_gemlog_.md) — score 98/100
+- [20261205-1614-gemini___gemi_dev_gemlog_.md](20261205-1614-gemini___gemi_dev_gemlog_.md) — score 98/100
+- [20261205-1617-gemini___tobykurien_com_.md](20261205-1617-gemini___tobykurien_com_.md) — score 98/100
+- [20261205-1624-gemini___rawtext_club_~deerbard_deerlog_gmi.md](20261205-1624-gemini___rawtext_club_~deerbard_deerlog_gmi.md) — score 98/100
+- [20261205-1624-gemini___gemini_cyberbot_space_gemlog_.md](20261205-1624-gemini___gemini_cyberbot_space_gemlog_.md) — score 98/100
+- [20261205-1625-gemini___zaibatsu_circumlunar_space_~solderpunk_gemlog_.md](20261205-1625-gemini___zaibatsu_circumlunar_space_~solderpunk_gemlog_.md) — score 98/100
+- [20261205-1625-gemini___foo_zone_gemfeed_.md](20261205-1625-gemini___foo_zone_gemfeed_.md) — score 98/100
+- [20261205-1626-motherfuckingwebsite_com.md](20261205-1626-motherfuckingwebsite_com.md) — score 71/100
+- [20261205-1626-thebestmotherfucking_website.md](20261205-1626-thebestmotherfucking_website.md) — score 75/100
+- [20261205-1626-eelslap_com.md](20261205-1626-eelslap_com.md) — score 78/100
+- [20261205-1627-binarypiano_com.md](20261205-1627-binarypiano_com.md) — score 85/100
+- [20261205-1627-lobste_rs.md](20261205-1627-lobste_rs.md) — score 89/100
+- [20261205-1628-indieweb_org_.md](20261205-1628-indieweb_org_.md) — score 78/100
+- [20261205-1628-www_moltbook_com_skill_md.md](20261205-1628-www_moltbook_com_skill_md.md) — score 98/100
+- [20261205-1629-jart_dev_.md](20261205-1629-jart_dev_.md) — score 78/100
+- [20261205-1629-maddox_xmission_com.md](20261205-1629-maddox_xmission_com.md) — score 65/100
+- [20261205-1630-stallman_org.md](20261205-1630-stallman_org.md) — score 78/100

@@ -1,0 +1,30 @@
+# hackforge wave 4 — gemini capsules + classic-web/indie/weird-web
+# All 20 verified live 2026-12-05 (gemini via forge/gemini.py fetch, status 20;
+# web via curl, HTTP 200). Dropped dead: motherfucking.website, catb.org/jargon,
+# bettermotherfuckingwebsite.com, textfiles.com/100, wiki.catb.org.
+# Gemini picks: top-active feeds from research/GEMINI_TARGETS.md + CAPCOM direct
+# (GEMINI_TARGETS.md §"How to scan them" suggested wave 4).
+
+# --- Geminispace capsules (10) ---
+gemini://gemini.circumlunar.space/capcom/
+gemini://gemini.tuxmachines.org/
+gemini://idiomdrottning.org/
+gemini://skyjake.fi/gemlog/
+gemini://gemi.dev/gemlog/
+gemini://tobykurien.com/
+gemini://rawtext.club/~deerbard/deerlog.gmi
+gemini://gemini.cyberbot.space/gemlog/
+gemini://zaibatsu.circumlunar.space/~solderpunk/gemlog/
+gemini://foo.zone/gemfeed/
+
+# --- Classic web / museums / weird web (10) ---
+http://motherfuckingwebsite.com
+https://thebestmotherfucking.website
+https://eelslap.com
+https://binarypiano.com
+https://lobste.rs
+https://discourse.indieweb.org
+https://www.moltbook.com/skill.md
+https://justine.lol
+http://thebestpageintheuniverse.net
+https://stallman.org

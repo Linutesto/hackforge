@@ -1,69 +1,563 @@
 {
- "ts": "2026-12-05T12:08:54",
- "scanned": 5,
+ "ts": "2026-12-05T16:30:11",
+ "scanned": 20,
  "aggregate": "/home/yan/hackforge/reports/LATEST.md",
  "results": [
   {
-   "target": "https://telehack.com",
-   "report": "/home/yan/hackforge/reports/20261205-1158-telehack_com.md",
-   "score": 91,
-   "n_findings": 3,
+   "target": "gemini://gemini.circumlunar.space/capcom/",
+   "report": "/home/yan/hackforge/reports/20261205-1537-gemini___gemini_circumlunar_space_capcom_.md",
+   "score": 98,
+   "n_findings": 2,
    "findings": [
     {
-     "severity": "medium",
-     "title": "HSTS missing",
-     "evidence": "header 'strict-transport-security' absent"
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://gemini.circumlunar.space/capcom/ \u2192 20 text/gemini, 18795 bytes, 0 internal + 25 external links"
     },
     {
      "severity": "info",
-     "title": "No robots.txt",
-     "evidence": "status -1"
-    },
-    {
-     "severity": "info",
-     "title": "No sitemap.xml",
-     "evidence": "status -1"
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
     }
    ],
    "n_attacks": 5,
    "attacks": [
     {
-     "name": "telnet-protocol-upgrade",
-     "verdict": "INCONCLUSIVE",
-     "value": "low",
-     "reason": "verdict failed: timed out"
-    },
-    {
-     "name": "websocket-endpoint",
-     "verdict": "REPRODUCED",
-     "value": "high",
-     "reason": "Root path returns 101 Switching Protocols with upgrade=websocket on server=tel/os, confirming a live WebSocket endpoint at / for a BBS/telnet-over-web experience."
-    },
-    {
-     "name": "internal-link-enumeration",
+     "name": "malformed-url-handling",
      "verdict": "REPRODUCED",
      "value": "medium",
-     "reason": "Found 4 internal hrefs; telehack.html (29KB) is a substantial sub-page likely containing BBS/telnet details, while telnet:// and ssh:// are protocol links (not fetchable as pages), and xterm.css is ju"
+     "reason": "All six malformed inputs returned 5x status codes (51, 53, 59) with descriptive error messages instead of clean 20/30/4x responses, confirming the server uses 5xx for request-level errors."
     },
     {
-     "name": "cgi-bin-exposure",
+     "name": "path-traversal-capcom",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Server returns a custom 50 status with a witty 'traversal defeated' message for ../ and %2e%2e/ paths, while ./ is normalized and serves content normally \u2014 confirming distinct handling of traversal se"
+    },
+    {
+     "name": "redirect-following",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No 3x redirects observed; gemini://post/ failed DNS resolution and the other two URLs returned 20 (success) with no redirect headers."
+    },
+    {
+     "name": "cert-details",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "With CERT_NONE the dict is empty and the strict-context retry failed due to a missing server_hostname argument, so no CN/SAN/issuer info was extracted; only a 396-byte DER blob was obtained."
+    },
+    {
+     "name": "large-request-body",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "URLs \u22651025 bytes consistently return status 59 (client error); the threshold is sharp between 297 (40) and 1065 (59), confirming a ~1024-byte limit with no silent truncation."
+    }
+   ],
+   "discovered": [
+    "gemini://ew.srht.site/",
+    "gemini://freeshell.de/",
+    "gemini://gemi.dev/",
+    "gemini://gemini.circumlunar.space/",
+    "gemini://gemini.conman.org/",
+    "gemini://gemini.tuxmachines.org/",
+    "gemini://hugeping.ru/",
+    "gemini://idiomdrottning.org/",
+    "gemini://jsreed5.org/",
+    "gemini://michaelnordmeyer.com/",
+    "gemini://oberdada.pollux.casa/",
+    "gemini://post/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "gemini://gemini.tuxmachines.org/",
+   "report": "/home/yan/hackforge/reports/20261205-1547-gemini___gemini_tuxmachines_org_.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://gemini.tuxmachines.org/ \u2192 20 text/gemini, 2632 bytes, 0 internal + 0 external links"
+    },
+    {
+     "severity": "info",
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "cert-details",
      "verdict": "NOT_REPRODUCED",
      "value": "none",
-     "reason": "All CGI paths returned 404 with a styled custom error page; no directory listing, 500 errors, or script presence detected despite the retro BBS aesthetic."
+     "reason": "The probe failed due to a Python API error (create_connection not available on SSLContext), so no certificate data was retrieved to evaluate expiry or SAN."
     },
     {
-     "name": "http-method-surface",
-     "verdict": "REPRODUCED",
-     "value": "low",
-     "reason": "Root path only accepts GET and HEAD (200); all other methods return 405 with no Allow header, confirming a read-only surface with no write endpoints or CORS policy exposed at root."
+     "name": "root-body-parse",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "Script failed due to API misuse (SSLContext has no create_connection); no page content was fetched or inspected."
+    },
+    {
+     "name": "robots-txt",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "The probe failed due to a Python API error (SSLContext has no create_connection; should use socket.create_connection then wrap_socket), so no robots.txt response was ever received."
+    },
+    {
+     "name": "path-traversal-404",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "Code bug: `create_connection` is a method of `socket`, not `ssl.SSLContext`; the probe never reached the server so no 404 response was observed."
+    },
+    {
+     "name": "tls-version-cipher",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "The probe failed due to a Python API error (SSLContext lacks create_connection in this runtime), so no TLS version or cipher data was obtained."
     }
    ],
    "discovered": [],
    "error": ""
   },
   {
-   "target": "http://staggeringbeauty.com",
-   "report": "/home/yan/hackforge/reports/20261205-1202-www_staggeringbeauty_com_.md",
+   "target": "gemini://idiomdrottning.org/",
+   "report": "/home/yan/hackforge/reports/20261205-1559-gemini___idiomdrottning_org_.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://idiomdrottning.org/ \u2192 20 text/gemini, 728 bytes, 0 internal + 1 external links"
+    },
+    {
+     "severity": "info",
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "http-fallback",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "Port 80 returns a 301 redirect to https://idiomdrottning.org/ served by nginx, confirming a plain HTTP gateway exists but simply redirects to HTTPS rather than serving distinct content or a Gemini gat"
+    },
+    {
+     "name": "gemini-404-verbose",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Status is 51 (not found) but the body is just 'Not found!' with no server software, directory structure, or verbose error details leaked."
+    },
+    {
+     "name": "gemini-input-fuzzing",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All four common Gemini form paths returned 51 (Not found), so no input-accepting form was discovered on this capsule."
+    },
+    {
+     "name": "cert-selfsigned-details",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "getpeercert() returned an empty dict because CERT_NONE suppresses parsed fields; only the DER blob length (1294 bytes) was captured, not subject/issuer/SAN details."
+    },
+    {
+     "name": "gemini-path-traversal",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Both ../ traversal payloads returned status 50 with an explicit 'directory traversal technique has been defeated' message, showing the server actively blocks escaping the document root."
+    }
+   ],
+   "discovered": [
+    "gemini://idiomdrottning.org/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "gemini://skyjake.fi/gemlog/",
+   "report": "/home/yan/hackforge/reports/20261205-1608-gemini___skyjake_fi_gemlog_.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://skyjake.fi/gemlog/ \u2192 20 text/gemini, 875 bytes, 0 internal + 0 external links"
+    },
+    {
+     "severity": "info",
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "gemini-root-and-wellknown",
+     "verdict": "INCONCLUSIVE",
+     "value": "low",
+     "reason": "verdict failed: Server disconnected without sending a response."
+    },
+    {
+     "name": "gemini-redirect-follow",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All five paths failed at the TLS handshake (SNI mismatch / timeout), so no status codes or redirect behavior were observed for any sibling path."
+    },
+    {
+     "name": "tls-cert-details",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "TLS handshake failed with TLSV1_UNRECOGNIZED_NAME (SNI mismatch on port 1965), so no certificate was retrieved to inspect."
+    },
+    {
+     "name": "gemini-body-link-extraction",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "SSL handshake failed (TLSV1_UNRECOGNIZED_NAME) so no body was fetched and no links could be extracted or compared against recon's findings."
+    },
+    {
+     "name": "http-port-80-443-fallback",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "HTTP 80 returns 301 redirect to HTTPS (Apache/2.4.52 Ubuntu), HTTPS 443 serves Mastodon (200, 38KB HTML) \u2014 dual-protocol setup confirmed with distinct server identities per port."
+    }
+   ],
+   "discovered": [],
+   "error": ""
+  },
+  {
+   "target": "gemini://gemi.dev/gemlog/",
+   "report": "/home/yan/hackforge/reports/20261205-1614-gemini___gemi_dev_gemlog_.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://gemi.dev/gemlog/ \u2192 20 text/gemini, 7134 bytes, 0 internal + 0 external links"
+    },
+    {
+     "severity": "info",
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "gemini-root-index",
+     "verdict": "INCONCLUSIVE",
+     "value": "low",
+     "reason": "verdict failed: timed out"
+    },
+    {
+     "name": "gemlog-pagination-guess",
+     "verdict": "INCONCLUSIVE",
+     "value": "none",
+     "reason": "All probes failed with a bytes/str type error in the recv loop, so no candidate paths were actually tested."
+    },
+    {
+     "name": "tls-cert-details",
+     "verdict": "INCONCLUSIVE",
+     "value": "low",
+     "reason": "verdict failed: Server disconnected without sending a response."
+    },
+    {
+     "name": "gemini-wellknown-services",
+     "verdict": "INCONCLUSIVE",
+     "value": "low",
+     "reason": "All four probes failed with a memoryview/bytes error (likely a TLS or socket-level issue with the Gemini connection), so no actual well-known responses were observed."
+    },
+    {
+     "name": "gemlog-feed-rss",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All six feed paths returned connection refused on port 443, indicating no HTTP/HTTPS listener exists on gemi.dev \u2014 the capsule is Gemini-only (port 1965) with no web bridge."
+    }
+   ],
+   "discovered": [],
+   "error": ""
+  },
+  {
+   "target": "gemini://tobykurien.com/",
+   "report": "/home/yan/hackforge/reports/20261205-1617-gemini___tobykurien_com_.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://tobykurien.com/ \u2192 20 text/gemini, 3857 bytes, 0 internal + 3 external links"
+    },
+    {
+     "severity": "info",
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "http-gateway-redirect",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Port 80 is a plain HTTP\u2192HTTPS 301 redirect, not a Gemini redirect; no gateway layer or extra surface revealed."
+    },
+    {
+     "name": "cert-selfsigned-detail",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "TLS handshake succeeds but cert is self-signed (not Let's Encrypt); CERT_OPTIONAL still fails verification, confirming a custom/self-signed CA with no parsed subject/issuer details available."
+    },
+    {
+     "name": "hidden-gemini-paths",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Only /index.gmi returned 20; all other guessed paths returned 51 Not found, so no hidden content was exposed beyond the root."
+    },
+    {
+     "name": "gemini-well-known-resources",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All five /.well-known/ paths returned status 51 (Not found), confirming no Gemini-specific well-known files are served."
+    },
+    {
+     "name": "https-html-parity",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "HTTPS root returns 200 with 20 KB of HTML containing internal nav links (/contact, /cv, /digital-declutter, /war-on-doomscrolling, tag/category pages) not visible in Gemini, confirming a richer web pr"
+    }
+   ],
+   "discovered": [
+    "gemini://gemi.dev/",
+    "gemini://tobykurien.com/",
+    "https://tobykurien.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "gemini://rawtext.club/~deerbard/deerlog.gmi",
+   "report": "/home/yan/hackforge/reports/20261205-1624-gemini___rawtext_club_~deerbard_deerlog_gmi.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://rawtext.club/~deerbard/deerlog.gmi \u2192 20 text/gemini, 15089 bytes, 0 internal + 0 external links"
+    },
+    {
+     "severity": "info",
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "parent-directory-listing",
+     "verdict": "INCONCLUSIVE",
+     "value": "low",
+     "reason": "verdict failed: timed out"
+    },
+    {
+     "name": "robots-txt-gemini",
+     "verdict": "INCONCLUSIVE",
+     "value": "none",
+     "reason": "All three probes failed with a bytes/str type error in the socket read loop, so no status codes were captured to confirm or deny the hypothesis."
+    },
+    {
+     "name": "self-signed-cert-details",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "CERT_NONE suppresses the peer cert dict; getpeercert() returned None so no subject/issuer/SAN data was extracted."
+    },
+    {
+     "name": "gemini-form-submission",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "Script crashed on SSL send (likely connection timeout or TLS handshake failure to rawtext.club:1965), so no page content was retrieved to check for Gemini forms."
+    },
+    {
+     "name": "path-traversal-sibling-capsules",
+     "verdict": "INCONCLUSIVE",
+     "value": "none",
+     "reason": "All probes failed with a bytes/str encoding bug in the recv loop, so no status codes were captured for any sibling path."
+    }
+   ],
+   "discovered": [],
+   "error": ""
+  },
+  {
+   "target": "gemini://gemini.cyberbot.space/gemlog/",
+   "report": "/home/yan/hackforge/reports/20261205-1624-gemini___gemini_cyberbot_space_gemlog_.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://gemini.cyberbot.space/gemlog/ \u2192 20 text/gemini, 9777 bytes, 0 internal + 2 external links"
+    },
+    {
+     "severity": "info",
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "gemini-redirect-loop",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "Script crashed on SSL handshake before any requests were made, so no redirect behavior was observed."
+    },
+    {
+     "name": "gemlog-entry-enumeration",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "All requests failed with SSL EOF errors (likely the server expects plain TCP, not TLS), so no links were parsed and no date-path probes returned a valid status code."
+    },
+    {
+     "name": "verbose-error-triggering",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "All requests failed with SSL EOF errors before any response was received, so no error pages or server info could be inspected."
+    },
+    {
+     "name": "tls-cert-details",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "TLS handshake failed with UNEXPECTED_EOF_WHILE_READING \u2014 port 1965 likely speaks plain HTTP (Gemini protocol), so no peer certificate was retrieved."
+    },
+    {
+     "name": "external-link-reachability",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Both external gemini links are dead: nightfall.city refuses connections entirely and signals.pollux.casa denies TLS access, confirming the gemlog's outbound links are stale."
+    }
+   ],
+   "discovered": [
+    "gemini://nightfall.city/",
+    "gemini://signals.pollux.casa/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "gemini://zaibatsu.circumlunar.space/~solderpunk/gemlog/",
+   "report": "/home/yan/hackforge/reports/20261205-1625-gemini___zaibatsu_circumlunar_space_~solderpunk_gemlog_.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://zaibatsu.circumlunar.space/~solderpunk/gemlog/ \u2192 20 text/gemini, 14099 bytes, 0 internal + 0 external links"
+    },
+    {
+     "severity": "info",
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "tls-cert-chain",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Empty peercert_dict confirms no standard CA chain (self-signed or unknown CA); TLSv1.3 with AES-128-GCM works fine with CERT_NONE, and the 403-byte DER cert is tiny, consistent with a minimal self-sig"
+    },
+    {
+     "name": "gemini-directory-enum",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Raw fetch found 169 links (=> lines) that the original parser missed entirely; the gemlog index is rich with navigable .gmi entries, a gopher:// link, and an atom feed."
+    },
+    {
+     "name": "gemini-form-input",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All 169 matched lines are '=>' links; no 'input' or form-action lines appeared, so the capsule has no search/input form."
+    },
+    {
+     "name": "path-traversal-gemini",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "Server returns distinct status codes and body sizes for directory listing (20/4242), redirect (31/60), and missing page (51/15), confirming path-sensitive behavior with no directory traversal exposure"
+    },
+    {
+     "name": "gemini-protocol-error-handling",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "All three probes returned distinct status codes (20 for empty/query, 51 for long path) with meaningful error text ('51 Not found!'), confirming the server reveals identity and error verbosity through "
+    }
+   ],
+   "discovered": [],
+   "error": ""
+  },
+  {
+   "target": "gemini://foo.zone/gemfeed/",
+   "report": "/home/yan/hackforge/reports/20261205-1625-gemini___foo_zone_gemfeed_.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "Gemini capsule reached over TLS :1965",
+     "evidence": "gemini://foo.zone/gemfeed/ \u2192 20 text/gemini, 12835 bytes, 0 internal + 0 external links"
+    },
+    {
+     "severity": "info",
+     "title": "Gemini TLS cert unverifiable",
+     "evidence": "strict verify failed (self-signed capsule?)"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "gemini-protocol-injection",
+     "verdict": "INCONCLUSIVE",
+     "value": "low",
+     "reason": "All five probes failed with a client-side type error (str vs bytes in sendall), so no server response was ever received or inspected."
+    },
+    {
+     "name": "gemini-index-enumeration",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "All 16 paths failed with the same encoding bug (str vs bytes in sendall), so no actual HTTP/Gemini responses were retrieved to confirm or deny sibling paths."
+    },
+    {
+     "name": "gemini-redirect-chain",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "Script crashed on first hop due to a bytes/str mismatch in sendall (missing .encode()), so no redirect chain was ever explored."
+    },
+    {
+     "name": "gemini-error-verbosity",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "All requests failed with a Python bytes/str type error (memoryview issue), so no status codes or error bodies were captured to confirm or deny the hypothesis."
+    },
+    {
+     "name": "gemini-external-link-harvest",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "Script crashed on a bytes/str mismatch (buf += b'' then text.index('\\r\\n') on decoded str vs raw bytes), so no links were extracted or reported."
+    }
+   ],
+   "discovered": [],
+   "error": ""
+  },
+  {
+   "target": "http://motherfuckingwebsite.com",
+   "report": "/home/yan/hackforge/reports/20261205-1626-motherfuckingwebsite_com.md",
    "score": 71,
    "n_findings": 7,
    "findings": [
@@ -106,203 +600,44 @@
    "n_attacks": 5,
    "attacks": [
     {
-     "name": "directory-listing-open",
-     "verdict": "REPRODUCED",
-     "value": "medium",
-     "reason": "/assets/ returns 200 with an 'Index of' directory listing, confirming Apache exposes directory structure on subdirectories lacking an index file."
+     "name": "wordpress-rest-api-enumeration",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "All five WordPress endpoints (/wp-json/, /wp/v2/pages, /wp/v2/users, /xmlrpc.php, /wp-login.php) returned 404 with identical HTML bodies \u2014 the site is either not WordPress or has permalinks/routes str"
     },
     {
-     "name": "apache-info-vhosts",
+     "name": "xmlrpc-methods-list",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "All five Apache mod_* endpoints returned 404, indicating the modules are either not loaded or the server is not Apache (or paths are restricted/rewritten)."
+     "reason": "xmlrpc.php returned 404, so the RPC endpoint is not present or not exposed on this server."
     },
     {
-     "name": "http-method-verb-disclosure",
-     "verdict": "REPRODUCED",
-     "value": "low",
-     "reason": "Server returns informative 405s with Allow headers listing GET,POST,OPTIONS,HEAD; OPTIONS returns 200 with Allow header; TRACE returns 405 with body \u2014 all methods give useful metadata rather than blan"
-    },
-    {
-     "name": "verbose-error-leak",
+     "name": "wp-login-brute-force-surface",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "No Apache version string or filesystem path leaked in any error body; 404 and 500 pages are minimal/empty, and the null-byte path was rejected client-side by httpx."
+     "reason": "wp-login.php returned 404 with no password field, meaning the login page is either removed, renamed, or the site isn't standard WordPress \u2014 login is not publicly accessible at the default path."
     },
     {
-     "name": "open-redirect-param",
-     "verdict": "REPRODUCED",
-     "value": "low",
-     "reason": "All 10 parameter names are reflected unencoded in the 301 Location header, confirming unsanitized query-parameter reflection; however the redirect target is always the same host (www.staggeringbeauty."
-    }
-   ],
-   "discovered": [
-    "https://www.googletagmanager.com/"
-   ],
-   "error": ""
-  },
-  {
-   "target": "https://fourmilab.ch",
-   "report": "/home/yan/hackforge/reports/20261205-1204-fourmilab_ch.md",
-   "score": 82,
-   "n_findings": 6,
-   "findings": [
-    {
-     "severity": "medium",
-     "title": "CSP missing",
-     "evidence": "header 'content-security-policy' absent"
-    },
-    {
-     "severity": "low",
-     "title": "Version disclosed via server",
-     "evidence": "server: nginx/1.30.7"
-    },
-    {
-     "severity": "low",
-     "title": "Referrer-Policy missing",
-     "evidence": "header 'referrer-policy' absent"
-    },
-    {
-     "severity": "low",
-     "title": "X-Content-Type-Options missing",
-     "evidence": "header 'x-content-type-options' absent"
-    },
-    {
-     "severity": "info",
-     "title": "No robots.txt",
-     "evidence": "status -1"
-    },
-    {
-     "severity": "info",
-     "title": "No sitemap.xml",
-     "evidence": "status -1"
-    }
-   ],
-   "n_attacks": 5,
-   "attacks": [
-    {
-     "name": "directory-listing-open",
+     "name": "directory-listing-litespeed",
      "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "Only /icons/ exposes an autoindex listing; most hypothesized paths (/pub/, /hotlist/, /sunearth/, /local/, /earth/, /radiometer/) return 404, so the 'several paths' claim is not confirmed."
-    },
-    {
-     "name": "cgi-bin-exposed",
-     "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "No CGI scripts found; /cgi-bin/ returns 403 (directory listing forbidden) and all named scripts return 404, indicating CGI is disabled or scripts removed."
+     "value": "none",
+     "reason": "All four paths returned 404 with no directory listing, indicating auto-index is disabled or these paths don't exist on this server."
     },
     {
      "name": "verbose-error-disclosure",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "Error pages are generic HTML 4.01 boilerplate with no nginx version string or filesystem root path leaked; the 403 on .htaccess is a minor info leak but not the nginx signature the hypothesis targeted"
-    },
-    {
-     "name": "http-method-surface",
-     "verdict": "REPRODUCED",
-     "value": "low",
-     "reason": "OPTIONS reveals allowed methods (GET,POST,OPTIONS,HEAD,TRACE); PUT/DELETE/PATCH are 405 (no writable endpoints); /cgi-bin/ returns 403 (exists but forbidden); TRACE is 405 everywhere; /pub/ returns 40"
-    },
-    {
-     "name": "internal-link-enumeration",
-     "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "All 7 discovered internal links returned 200 with expected content types (CSS, icon, RDF/XML, XML feeds, HTML); no admin panels, CGI scripts, or unexpected status codes found."
+     "reason": "The 404 page is a minimal LiteSpeed default error page (1251 bytes) with zero disclosure hits \u2014 no PHP version, no absolute paths, no WordPress internals leaked."
     }
    ],
    "discovered": [],
    "error": ""
   },
   {
-   "target": "https://agents.md",
-   "report": "/home/yan/hackforge/reports/20261205-1206-agents_md.md",
-   "score": 84,
-   "n_findings": 6,
-   "findings": [
-    {
-     "severity": "medium",
-     "title": "CSP missing",
-     "evidence": "header 'content-security-policy' absent"
-    },
-    {
-     "severity": "low",
-     "title": "Referrer-Policy missing",
-     "evidence": "header 'referrer-policy' absent"
-    },
-    {
-     "severity": "low",
-     "title": "X-Content-Type-Options missing",
-     "evidence": "header 'x-content-type-options' absent"
-    },
-    {
-     "severity": "info",
-     "title": "No robots.txt",
-     "evidence": "status -1"
-    },
-    {
-     "severity": "info",
-     "title": "No sitemap.xml",
-     "evidence": "status -1"
-    },
-    {
-     "severity": "info",
-     "title": "TLS cert expires in 33 days",
-     "evidence": "notAfter Jan  7 22:38:51 2027 GMT"
-    }
-   ],
-   "n_attacks": 5,
-   "attacks": [
-    {
-     "name": "nextjs-api-enumeration",
-     "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "All /api/* and /_next/data paths returned 404 HTML; no JSON API endpoints or data leaks found, only /_next/image gave a 400 (expected without params)."
-    },
-    {
-     "name": "nextjs-build-manifest-leak",
-     "verdict": "REPRODUCED",
-     "value": "low",
-     "reason": "Build ID extracted and _buildManifest.js fetched (200), exposing internal route structure (/_error) and confirming Next.js internals are accessible."
-    },
-    {
-     "name": "options-method-allow-header",
-     "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "No PUT, DELETE, or PATCH in any Allow header; root only exposes OPTIONS, GET, HEAD and /api and /agents return no Allow header at all, so no writable endpoints are revealed."
-    },
-    {
-     "name": "vercel-error-page-info-leak",
-     "verdict": "NOT_REPRODUCED",
-     "value": "low",
-     "reason": "404 page is a minimal 3.8 KB custom error page with no stack traces, version strings, or internal paths leaked \u2014 only generic 'error' text."
-    },
-    {
-     "name": "nextjs-data-route-enumeration",
-     "verdict": "REPRODUCED",
-     "value": "low",
-     "reason": "index.json returns 200 with pageProps/__N_SSG keys (880 bytes of internal data), but only for the index route; other probed routes 404."
-    }
-   ],
-   "discovered": [
-    "https://avatars.githubusercontent.com/",
-    "https://code.visualstudio.com/",
-    "https://docs.augmentcode.com/",
-    "https://gh.io/",
-    "https://github.com/",
-    "https://jetbrains.com/",
-    "https://openai.com/",
-    "https://opencode.ai/",
-    "https://uipath.github.io/",
-    "https://zed.dev/"
-   ],
-   "error": ""
-  },
-  {
-   "target": "https://portal.mozz.us/gemini/gemini.circumlunar.space/capcom/",
-   "report": "/home/yan/hackforge/reports/20261205-1208-portal_mozz_us_gemini_gemini_circumlunar_space_capcom_.md",
-   "score": 81,
-   "n_findings": 5,
+   "target": "https://thebestmotherfucking.website",
+   "report": "/home/yan/hackforge/reports/20261205-1626-thebestmotherfucking_website.md",
+   "score": 75,
+   "n_findings": 7,
    "findings": [
     {
      "severity": "medium",
@@ -316,6 +651,16 @@
     },
     {
      "severity": "low",
+     "title": "CORS allows any origin",
+     "evidence": "Access-Control-Allow-Origin: * (credentials: False)"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
      "title": "X-Content-Type-Options missing",
      "evidence": "header 'x-content-type-options' absent"
     },
@@ -333,43 +678,700 @@
    "n_attacks": 5,
    "attacks": [
     {
-     "name": "portal-form-open-proxy",
-     "verdict": "REPRODUCED",
-     "value": "medium",
-     "reason": "The Mozz gateway proxied two different gemini capsules (circumlunar.space and sr.ht) returning 200 with distinct content lengths, confirming it acts as an open proxy for arbitrary gemini:// URLs."
-    },
-    {
-     "name": "path-traversal-portal",
-     "verdict": "REPRODUCED",
-     "value": "medium",
-     "reason": "Traversal sequences resolve server-side: single ../ returns 200 with different content (3936 vs baseline), double ../ returns 200 (3890), encoded %2e%2e also resolves (200, 2597), and deep traversal t"
-    },
-    {
-     "name": "verbose-error-triggering",
+     "name": "github-pages-redirect-loop",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "Server returns a 200 with a custom page (not a verbose Apache error); only the site name 'circumlunar' leaks, no version string, document root, or internal paths disclosed."
+     "reason": "The target returned a direct 200 with no redirect, so no redirect chain or Location header leak was observed."
     },
     {
-     "name": "http-method-probing",
-     "verdict": "REPRODUCED",
-     "value": "low",
-     "reason": "OPTIONS reveals Allow header showing only GET, OPTIONS, POST, HEAD \u2014 no write methods (PUT/DELETE) accepted, and no CORS headers advertised; TRACE also rejected (405), which is good security posture."
-    },
-    {
-     "name": "form-xss-reflection",
+     "name": "method-not-allowed",
      "verdict": "NOT_REPRODUCED",
      "value": "low",
-     "reason": "The script tag was HTML-encoded (&lt;script&gt;) in the response, so reflected XSS is not possible; attribute breakout also failed."
+     "reason": "All methods return 405 but no Allow header is present, so the hypothesis about exposing allowed methods via the Allow header is not confirmed."
+    },
+    {
+     "name": "path-traversal-404-info-leak",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "Bogus path returns a 404 with a 9379-byte HTML body (GitHub Pages default 404 page), confirming a verbose default 404 rather than a minimal or custom one."
+    },
+    {
+     "name": "x-frame-options-clickjacking",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "No X-Frame-Options header and no frame-ancestors in CSP (both empty), so the page is freely embeddable in any iframe \u2014 clickjacking is possible."
+    },
+    {
+     "name": "cache-poisoning-vary-header",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "Vary header only lists Accept-Encoding (no Cookie/Origin), yet both requests with different cookies got a cache HIT with identical body length, confirming the cached response is served regardless of C"
     }
    ],
    "discovered": [
-    "https://git.sr.ht/"
+    "http://www.colorhexa.com/",
+    "http://www.kopimi.com/",
+    "https://en.wikipedia.org/",
+    "https://github.com/",
+    "https://microsoft.com/",
+    "https://mozilla.com/",
+    "https://pixabay.com/",
+    "https://tools.ietf.org/",
+    "https://www.namecheap.com/",
+    "https://www.w3.org/",
+    "https://x.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://eelslap.com",
+   "report": "/home/yan/hackforge/reports/20261205-1626-eelslap_com.md",
+   "score": 78,
+   "n_findings": 6,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "jquery-cdn-sri-check",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "jQuery 1.8.3 loaded from ajax.googleapis.com confirmed missing SRI attribute, exposing the page to CDN compromise."
+    },
+    {
+     "name": "verbose-error-body",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "404 body contains LiteSpeed-specific error markup ('LiteSpeed Web Server', 'LiteSpeed Technologies Inc.') confirming stack details leak in error pages even without a versioned Server header."
+    },
+    {
+     "name": "method-probing-root",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "PUT, DELETE, and PATCH all return 501 (Not Implemented); only OPTIONS/HEAD/GET/POST are allowed, so no extra write surface is exposed beyond what's already expected."
+    },
+    {
+     "name": "inline-script-xss-surface",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Only 1 inline script with zero event attributes and zero dangerous DOM-manipulation patterns found; no obvious injection surface for user-controlled data."
+    },
+    {
+     "name": "cookie-session-absence",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Crawl of up to 6 internal links confirmed zero Set-Cookie headers across the entire site, validating the hypothesis that no cookies are set anywhere."
+    }
+   ],
+   "discovered": [
+    "https://ajax.googleapis.com/",
+    "https://buymeacoffee.com/",
+    "https://www.googletagmanager.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://binarypiano.com",
+   "report": "/home/yan/hackforge/reports/20261205-1627-binarypiano_com.md",
+   "score": 85,
+   "n_findings": 5,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "netlify-functions-api",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "All probed paths returned 404 with HTML bodies; no JSON responses or non-404 status codes found, indicating no active Netlify Functions endpoints."
+    },
+    {
+     "name": "netlify-identity-auth",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "No Netlify Identity widget in page source and all /.netlify/identity/* endpoints return 404 with the SPA fallback HTML, indicating Identity is not active."
+    },
+    {
+     "name": "netlify-forms-post",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "No form names found in HTML and POST to / returned 404, indicating no Netlify Forms endpoint is configured on this site."
+    },
+    {
+     "name": "netlify-drag-drop-deploy-exposure",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "x-nf-request-id header confirmed present; 404 body is a custom HTML page (no stack trace or verbose deploy info), and OPTIONS returns 404 with no Allow header."
+    },
+    {
+     "name": "open-redirect-or-path-traversal",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "Netlify serves index.html for /../ (200, same 8398-byte page), rejects encoded traversal with 400, exposes a 301 from /index.htm to /, and returns a custom 404 page \u2014 confirming path-handling quirks b"
+    }
+   ],
+   "discovered": [
+    "https://github.com/",
+    "https://twitter.com/",
+    "https://unpkg.com/",
+    "https://www.buymeacoffee.com/",
+    "https://www.youtube.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://lobste.rs",
+   "report": "/home/yan/hackforge/reports/20261205-1627-lobste_rs.md",
+   "score": 89,
+   "n_findings": 5,
+   "findings": [
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Frame-Options missing (and no CSP frame-ancestors)",
+     "evidence": "clickjacking surface"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "api-endpoint-enumeration",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Four JSON endpoints confirmed: /hottest.json, /newest.json, /active.json, and /tags.json all return 200 with application/json content-type and substantial payloads (11-17KB), validating the hypothesis"
+    },
+    {
+     "name": "auth-surface-probing",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Auth paths confirmed: /login and /signup return 200, /settings and /inbox redirect 302 to /login, /u redirects 301 to /users, while /submit, /admin, /moderator, /dashboard, /sessions/new, /users/new, "
+    },
+    {
+     "name": "path-traversal-and-404-fingerprint",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "404 page is minimal (3259 bytes) with no framework keywords, no stack traces, and no informative headers leaked \u2014 just a plain '404' mention."
+    },
+    {
+     "name": "method-probing-on-submit",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No endpoint returned a meaningful Allow header for POST/PUT/DELETE; /submit and /login 404'd, /comments only allows GET+HEAD, and rate-limiting (429) masked /stories, /signup, /inbox."
+    },
+    {
+     "name": "user-and-tag-route-enumeration",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No /u/ user link was found on the homepage so user profile routing was untested; only /t/ tag route confirmed (200, 57KB)."
+    }
+   ],
+   "discovered": [
+    "http://luaj.org/",
+    "https://bauer.codes/",
+    "https://behdad.org/",
+    "https://blog.euhe.eu/",
+    "https://blog.hboeck.de/",
+    "https://cachebag.sh/",
+    "https://devblogs.microsoft.com/",
+    "https://evancz.dev/",
+    "https://fzakaria.com/",
+    "https://ghostarchive.org/",
+    "https://hofstede.it/",
+    "https://lr0.org/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://discourse.indieweb.org",
+   "report": "/home/yan/hackforge/reports/20261205-1628-indieweb_org_.md",
+   "score": 78,
+   "n_findings": 6,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "wiki-search-xss",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "The raw <script>alert(1)</script> payload was not found unescaped in the 200 response body, indicating the search parameter is sanitized or HTML-escaped by MediaWiki."
+    },
+    {
+     "name": "wiki-info-disclosure",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Special:Version and AllPages return 401 (auth-gated), so no version/extension/path leak; only api.php responds (200) but its content wasn't parsed for the hypothesized info."
+    },
+    {
+     "name": "django-admin-surface",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All four admin paths returned 404 with no redirects, indicating Django admin is not exposed at any common URL prefix."
+    },
+    {
+     "name": "options-method-verbose",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No Allow or Access-Control-Allow-Methods headers present on either endpoint; wiki returns 401 and root returns 200 but neither advertises PUT/DELETE/PATCH."
+    },
+    {
+     "name": "sso-open-redirect",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "sso.indieweb.org returns 404 on both root and with ?return= param, indicating no active redirect/return-to endpoint or the service is decommissioned"
+    }
+   ],
+   "discovered": [
+    "http://creativecommons.org/",
+    "https://cdn.usefathom.com/",
+    "https://events.indieweb.org/",
+    "https://i.creativecommons.org/",
+    "https://opencollective.com/",
+    "https://sso.indieweb.org/",
+    "https://webmention.io/",
+    "https://xn--sr8hvo.ws/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://www.moltbook.com/skill.md",
+   "report": "/home/yan/hackforge/reports/20261205-1628-www_moltbook_com_skill_md.md",
+   "score": 98,
+   "n_findings": 2,
+   "findings": [
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "markdown-injection",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "59 instruction-like lines found including imperative directives like 'Always use', 'REFUSE', and agent-facing registration instructions \u2014 the skill.md is clearly written as agent-facing content with e"
+    },
+    {
+     "name": "api-endpoint-discovery",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All 9 API paths returned 404 with text/html content-type \u2014 no JSON API endpoints found at conventional paths"
+    },
+    {
+     "name": "content-type-mismatch-exploit",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "Content negotiation partially works: /skill.json returns application/json while /skill.md always returns text/markdown regardless of Accept headers; extension swap triggers different content type"
+    },
+    {
+     "name": "cors-and-method-surface",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "CloudFront is read-only: only GET/HEAD/OPTIONS allowed, all write methods return 405, and no CORS headers are present \u2014 no write API exposed."
+    },
+    {
+     "name": "cloudfront-origin-leak",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "CloudFront headers (x-cache, via, x-amz-cf-pop, x-amz-cf-id) are exposed in error responses, confirming CloudFront metadata leakage, though no origin bucket name or backend service name was directly r"
+    }
+   ],
+   "discovered": [],
+   "error": ""
+  },
+  {
+   "target": "https://justine.lol",
+   "report": "/home/yan/hackforge/reports/20261205-1629-jart_dev_.md",
+   "score": 78,
+   "n_findings": 6,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "nginx-open-directory-listing",
+     "verdict": "INCONCLUSIVE",
+     "value": "none",
+     "reason": "Script crashed with TypeError before probing any directories; no evidence of autoindex listings collected."
+    },
+    {
+     "name": "verbose-error-information-leak",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "404 page is small (146 bytes) and contains an nginx reference, confirming the default nginx error page leaks server identity."
+    },
+    {
+     "name": "http-method-enum",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All uncommon methods (OPTIONS, PUT, DELETE, PATCH) return 405 with no Allow header; only HEAD succeeds (200), so nginx is strictly read-only on these paths with no content-write or CORS surface expose"
+    },
+    {
+     "name": "gtm-script-injection-surface",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "Query param not reflected in HTML; GTM script references dataLayer/location but no user-controlled data is echoed server-side, so DOM XSS via query params is unlikely without client-side sinks."
+    },
+    {
+     "name": "git-repo-exposure-deep",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": ".gitignore (32b) and .gitattributes (93b) are publicly accessible despite .git/HEAD returning -1, leaking build/deploy metadata; favicons also found but are low-interest."
+    }
+   ],
+   "discovered": [
+    "https://github.com/",
+    "https://hackaday.com/",
+    "https://ipv4.games/",
+    "https://lwn.net/",
+    "https://opensource.googleblog.com/",
+    "https://www.googletagmanager.com/",
+    "https://www.phoronix.com/",
+    "https://www.theregister.com/",
+    "https://x.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "http://thebestpageintheuniverse.net",
+   "report": "/home/yan/hackforge/reports/20261205-1629-maddox_xmission_com.md",
+   "score": 65,
+   "n_findings": 9,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "HSTS missing",
+     "evidence": "header 'strict-transport-security' absent"
+    },
+    {
+     "severity": "medium",
+     "title": "No HTTPS",
+     "evidence": "https:// probe failed"
+    },
+    {
+     "severity": "low",
+     "title": "Cookie 'SURV' missing flags",
+     "evidence": "missing: httponly, secure, samesite"
+    },
+    {
+     "severity": "low",
+     "title": "Version disclosed via server",
+     "evidence": "server: nginx/1.14.0 (Ubuntu)"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "surv-cookie-reflection",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "The XSS probe payload was not found unescaped in the response body or any response header, indicating the SURV cookie value is not reflected back into the response."
+    },
+    {
+     "name": "http-methods-open",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "OPTIONS returned 302 with no Allow header, so no methods were advertised and no PUT/DELETE/PATCH probes were attempted."
+    },
+    {
+     "name": "nginx-path-traversal",
+     "verdict": "NOT_REPRODUCED",
+     "value": "none",
+     "reason": "All traversal and sensitive-file probes returned 404/403; no unexpected status codes or content leaks observed."
+    },
+    {
+     "name": "verbose-error-exposure",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "404 body (410 bytes) did not contain 'nginx' or 'ubuntu' strings, so no server-info leak confirmed; TRACE reflection is a separate finding."
+    },
+    {
+     "name": "jquery-cdn-sri-missing",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No evidence lines emitted \u2014 the regex found zero external <script src=...> tags, so either jQuery is inlined/bundled or the page uses a different loading mechanism; the CDN-without-SRI hypothesis is u"
+    }
+   ],
+   "discovered": [
+    "http://amzn.to/",
+    "http://cdn.rawgit.com/",
+    "http://code.jquery.com/",
+    "http://gawker.com/",
+    "http://iambetterthanyourkids.com/",
+    "http://maxcdn.bootstrapcdn.com/",
+    "http://on.fb.me/",
+    "http://thebestpageintheuniverse.net/",
+    "http://www.amazon.co.uk/",
+    "http://www.amazon.com/",
+    "http://www.assoc-amazon.co.uk/",
+    "http://www.assoc-amazon.com/"
+   ],
+   "error": ""
+  },
+  {
+   "target": "https://stallman.org",
+   "report": "/home/yan/hackforge/reports/20261205-1630-stallman_org.md",
+   "score": 78,
+   "n_findings": 8,
+   "findings": [
+    {
+     "severity": "medium",
+     "title": "CSP missing",
+     "evidence": "header 'content-security-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "Version disclosed via server",
+     "evidence": "server: Apache/2.4.68 (Debian) OpenSSL/3.0.20"
+    },
+    {
+     "severity": "low",
+     "title": "POST form without visible CSRF token",
+     "evidence": "action='/cgi-bin/site-search.cgi' inputs=['case', 'term', '']"
+    },
+    {
+     "severity": "low",
+     "title": "Referrer-Policy missing",
+     "evidence": "header 'referrer-policy' absent"
+    },
+    {
+     "severity": "low",
+     "title": "X-Content-Type-Options missing",
+     "evidence": "header 'x-content-type-options' absent"
+    },
+    {
+     "severity": "info",
+     "title": "No robots.txt",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "No sitemap.xml",
+     "evidence": "status -1"
+    },
+    {
+     "severity": "info",
+     "title": "TLS cert expires in 26 days",
+     "evidence": "notAfter Dec 31 23:59:59 2026 GMT"
+    }
+   ],
+   "n_attacks": 5,
+   "attacks": [
+    {
+     "name": "cgi-search-xss",
+     "verdict": "REPRODUCED",
+     "value": "medium",
+     "reason": "The 'alert' keyword appears in the response body but the raw <script> tag was not reflected verbatim, indicating partial escaping (tags stripped/encoded) yet the term is still reflected in a way that "
+    },
+    {
+     "name": "cgi-search-ssti",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "None of the four SSTI payloads ({{7*7}}, ${7*7}, <%= 7*7 %>, #{7*7}) produced '49' in the response body, indicating the CGI backend does not evaluate template expressions."
+    },
+    {
+     "name": "cgi-bin-method-enum",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "No directory listing (403 on /cgi-bin/), no Allow header exposed, and no evidence of extra methods beyond GET/POST; OPTIONS on the CGI script returns 200 but with no Allow header, so it's inconclusive"
+    },
+    {
+     "name": "path-traversal-cgi",
+     "verdict": "NOT_REPRODUCED",
+     "value": "low",
+     "reason": "All four traversal paths returned 404 or 400 with no /etc/passwd content found; Apache normalizes or rejects the encoded dot-dot segments."
+    },
+    {
+     "name": "verbose-error-disclosure",
+     "verdict": "REPRODUCED",
+     "value": "low",
+     "reason": "Every 404 error page (330 bytes) leaks both 'apache' and 'debian' strings, confirming the default Debian Apache error page is served; however no document root path, module list, or CGI script names we"
+    }
+   ],
+   "discovered": [
+    "http://arstechnica.com/",
+    "http://creativecommons.org/",
+    "http://en.wikipedia.org/",
+    "http://fdiv.net/",
+    "http://memory.loc.gov/",
+    "http://ocelot.aperware.com/",
+    "http://people.skolelinux.org/",
+    "http://savannah.gnu.org/",
+    "http://shop.fsf.org/",
+    "http://web.archive.org/",
+    "http://www.aclu.org/",
+    "http://www.flickr.com/"
    ],
    "error": ""
   }
  ],
- "total_findings": 27,
- "reproduced": 12,
- "avg_score": 81.8
+ "total_findings": 81,
+ "reproduced": 29,
+ "avg_score": 88.8
 }

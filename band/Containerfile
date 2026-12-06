@@ -1,0 +1,29 @@
+# hackforge forge service — Dark Factory Hackathon clean-container gate:
+# "must build and run from a clean container with NO outbound network".
+#
+# Build from the REPO ROOT (forge/ and bridge.py live above band/):
+#   cd ~/hackforge && podman build -t hackforge-forge -f band/Containerfile .
+# Offline start check (must print PASS):
+#   podman run --rm --network=none hackforge-forge check
+# As a service (bridge :8901 + bundled fixture site :8080):
+#   podman run -d --network=none -p 8901:8901 hackforge-forge
+#
+# Optional: -e FORGE_LLM=http://<qwen4-host>:8093/v1/chat/completions gives the
+# bridge a live Qwen4 (attacks + chat tools). Without it the bridge degrades
+# gracefully — recon/probes/findings need no LLM, so the offline gate passes
+# with the default settings.
+FROM python:3.12-slim
+WORKDIR /app
+COPY forge/ forge/
+COPY forge/bridge.py /app/bridge.py
+COPY band/entrypoint.py /app/entrypoint.py
+COPY targets/ targets/
+COPY band/fixture/ fixture/
+RUN pip install --no-cache-dir httpx
+ENV FORGE_BRIDGE_PORT=8901 \
+    FORGE_FIXTURE_PORT=8080 \
+    FORGE_LLM=http://127.0.0.1:8093/v1/chat/completions \
+    FORGE_MODEL=qwen4
+EXPOSE 8901 8080
+ENTRYPOINT ["python3", "entrypoint.py"]
+CMD ["serve"]
