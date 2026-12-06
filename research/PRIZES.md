@@ -13,7 +13,7 @@ everything below is new ground or a verification upgrade. Claim rule: source or
 |---|---|---|---|---|---|
 | 1 | **Dark Factory Hackathon** (Starfield; in MONEY.md) | build **Dec 14–21** | XP/status; lila-a2a already the right shape | low | **GO** |
 | 2 | **NLnet open call** (deadline verified this run — was [spec] in MONEY.md) | **Jan 3, 2027 12:00 CET** | grant (amount per fund; lumpy) | 2–4h proposal | **GO** |
-| 3 | **Open Agentic Web Challenge** (Cognizant, Devpost, online) | **Jan 11, 2027 23:59 UTC** | **$10,000** | low–med | **GO** |
+| 3 | **Open Agentic Web Challenge** (Cognizant, Devpost, online) | **Jan 11, 2027 16:00 UTC** (corrected 2026-12-05 — page says 16:00 UTC / 8:00am PST, not 23:59) | **$10,000** | low–med | **GO** |
 | 4 | **AI Browser Game Jam 6** (itch.io, online, 16 days) | Dec 19 – Jan 4 | jam exposure, no cash listed | med | GO (light) |
 | 5 | **Tripothon S1.5 "Chapter Zero"** (Tripo AI, itch.io) | **Jan 31, 2027** (30-day build) | **$10k/$8k/$5k global + 4 tracks + up to 20×$1k + Best Solo Dev $2k + GDC 2027** | med–high | **GO (stretch)** |
 | 6 | **Ultimate AI Game Hackathon** (Starfield; in MONEY.md) | Jan 31, 2027 | PS5 Pro + GTA VI | low–med | **GO** |
@@ -44,16 +44,18 @@ x402 mesh almost literally.
   security); open call always available otherwise. FOSS license required;
   generative-AI policy exists for applications. Apply via nlnet.nl/propose.
 - Fit: ContextPaw (context overflow honesty) or lila-a2a (open agent stack with
-  x402 payments) under Restack/digital commons. Amounts not on the call page —
-  check fund pages at proposal time. **Effort 2–4h. GO.**
+  x402 payments) under Restack/digital commons. **Update 2026-12-05:** amount
+  now verified on the form — €5,000–€50,000 first grant; Restack AI exception:
+  GenAI projects need >1M users unless directly relevant to the stack. Draft
+  proposal written in research/NLNET.md. **Effort 2–4h. GO.**
 
 ### Open Agentic Web Challenge (Cognizant) — verified via brabble.ai mirror
-- Online, **closes Jan 11, 2027 23:59 UTC**, **$10,000** prize (Devpost listing
-  cognizant-agenticweb.devpost.com; page describes "build the infrastructure and
-  first pages of the open agentic web"). Also cross-listed on Internshala as
-  "Agentic Web Challenge 2026–27". Devpost details/prizes subpages are
-  JS-rendered (curl got boilerplate only) — prize/deadline from brabble's
-  structured listing, flagged ✅-secondary.
+- Online, **closes Jan 11, 2027 16:00 UTC** (verified 2026-12-05 on the Devpost
+  page itself — stated bold in Get-started AND "8:00am PST" in the header; the
+  earlier 23:59 UTC came from brabble's mirror and was wrong), **$10,000** prize
+  (Devpost listing cognizant-agenticweb.devpost.com; page describes "build the
+  infrastructure and first pages of the open agentic web"). Also cross-listed on
+  Internshala as "Agentic Web Challenge 2026–27".
 - Fit: lila-a2a = signed agents + x402 paid endpoints + A2A discovery
   (/.well-known/x402) *is* "first pages of the open agentic web". **GO.**
 
