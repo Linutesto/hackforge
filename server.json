@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.linutesto/hackforge",
+  "name": "io.github.Linutesto/hackforge",
   "title": "hackforge",
   "description": "Local-model H4CK1NG suite: scan, discover, sandbox-reproduce attacks, report. 7 forge_* MCP tools.",
   "repository": {
