@@ -25,5 +25,5 @@ cat <<'EOF'
 
 Published. Next steps:
   1. ~/.local/bin/mcp-publisher publish   (server.json validated; needs `mcp-publisher login github` first if the device code lapsed)
-  2. Verify at https://registry.modelcontextprotocol.io (io.github.linutesto/hackforge)
+  2. Verify at https://registry.modelcontextprotocol.io (io.github.Linutesto/hackforge)
 EOF
