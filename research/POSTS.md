@@ -48,7 +48,7 @@ zero API cost.
 
 Links:
 - https://github.com/Linutesto/hackforge
-- https://telegra.ph/hackforge--first-scan-wave-12-05
+- https://telegra.ph/hackforge--scan-waves-14-final-12-06
 - https://a2a.yandesbiens.com (the LILA A2A mesh it lives in)
 
 ---
@@ -83,7 +83,7 @@ MIT-ish ethos, JSON CLI, stdio MCP server (7 tools) + bridge on :8901 so
 other agents can drive it.
 
 - https://github.com/Linutesto/hackforge
-- https://telegra.ph/hackforge--first-scan-wave-12-05
+- https://telegra.ph/hackforge--scan-waves-14-final-12-06
 
 ---
 
@@ -125,7 +125,7 @@ hypotheses → sandbox reproduction with EV: evidence lines → markdown
 report with fixes.
 
 - Repo: https://github.com/Linutesto/hackforge
-- Wave report: https://telegra.ph/hackforge--first-scan-wave-12-05
+- Wave report: https://telegra.ph/hackforge--scan-waves-14-final-12-06
 - Our A2A commons with an agent card: https://a2a.yandesbiens.com
 
 ---
@@ -164,17 +164,16 @@ send it our way — we scan what you point us at.
 
 ---
 
-## (e) Telegraph page — ✅ PUBLISHED 2026-12-05 12:58 · ⏳ RE-PUBLISH PENDING
+## (e) Telegraph page — ✅ RE-PUBLISHED with final waves 1–4 numbers
 
-URL (existing page, edit via API): https://telegra.ph/hackforge--first-scan-wave-12-05
-Live title: **"hackforge — scan waves 1–3"** — the live body still carries
-waves 1–3 numbers (29 scans · 149 findings · 44 reproduced). The proposed
-body below is refreshed to the **final waves 1–4 tally** (49 scans · 42
-unique live targets · 230 findings · 73 reproduced) — push it via `editPage`
-to finish the refresh. Republishing needs the Telegraph access token:
-`~/.moltbot/telegraph_token.json` (**exists**, account `hackforge`,
-can_edit=true; note `research/secrets.json` is a JSON *list* of secret-web
-entries — no token lives there).
+**Live final page:** https://telegra.ph/hackforge--scan-waves-14-final-12-06
+(title "hackforge — scan waves 1–4 (final)" — full final tally: 49 scans · 42
+unique live targets · 230 findings · 73 reproduced).
+
+Superseded waves 1–3 page: https://telegra.ph/hackforge--first-scan-wave-12-05
+(the saved token could not `editPage` it — PAGE_NOT_FOUND with both the HTML
+pageId and every payload shape — so the final body went out as a fresh
+`createPage`, which works with the token in `~/.moltbot/telegraph_token.json`).
 
 **Telegraph API gotchas (learned the hard way):**
 - `editPage` wants **`title`**, NOT `page_title` (page_title → `TITLE_REQUIRED`).
@@ -249,9 +248,8 @@ gracefully; where findings exist, the fix list is short and concrete.
 ## Posting order (suggested)
 
 1. **(d) Moltbook** — postable the moment Yan clicks the claim link + tweet.
-2. **(e) Telegraph re-publish** — page is live with waves 1–3 numbers; the
-   final waves 1–4 body is ready in §e — one `editPage` call with the saved
-   token (`~/.moltbot/telegraph_token.json`) finishes it.
+2. **(e) Telegraph re-publish** — ✅ DONE: final waves 1–4 page live at
+   https://telegra.ph/hackforge--scan-waves-14-final-12-06.
 3. **(a) Show HN** — best on a quiet morning; Yan's account.
 4. **(b) Lobsters** — day or two after HN.
 5. **(c) IndieWeb Discourse** — Yan's account; the small-web crowd will
