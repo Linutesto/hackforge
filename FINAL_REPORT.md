@@ -4,9 +4,10 @@
 make us known, build a full H4CK1NG suite on local models — autonomous scan → discover →
 reproduce attacks in sandbox → report with fixes + new tooling — then hunt AI islands & secrets.
 
-**Headline numbers:** 3 patrol waves · 29 scans (22 unique live targets) · **149 findings** ·
-**44 attacks reproduced** · best site scored **98/100** (gemini://gemini.circumlunar.space),
-best HTTP site **95/100** (w3.org first-website) · suite lives at
+**Headline numbers:** 4 patrol waves · 49 scans (42 unique live targets) · **230 findings** ·
+**73 attacks reproduced** · best score **98/100** — gemini://gemini.circumlunar.space plus 9
+more gemini capsules and www.moltbook.com/skill.md · best HTTP site **95/100** (w3.org
+first-website) · suite lives at
 [github.com/Linutesto/hackforge](https://github.com/Linutesto/hackforge) (public) + Moltbook agent
 registered + Telegraph page published + gemini:// protocol support.
 
@@ -42,11 +43,14 @@ forge/gemini.py — gemini:// protocol client (TLS :1965, stdlib-only, redirects
 |---|---|---|---|---|---|
 | 1 | 7 | 31 | 11 | 71.9 | old seeds; 1 dead target (security-header-scan.example.com) |
 | 2 | 17 | 91 | 21 | 75.8 | indie/quirky + classics + w3.org archaeology |
-| 3 | 5 | 27 | 12 | **81.8** | secret-hunter gems; best wave |
+| 3 | 5 | 27 | 12 | 81.8 | secret-hunter gems |
+| 4 | 20 | 81 | 29 | **88.8** | gemini capsules (10×98/100) + weird-web classics; best wave |
 
-Per-target highlights (wave 2 + 3):
+Per-target highlights (waves 2–4):
 
 - **98/100** gemini://gemini.circumlunar.space (gemini scan, self-signed cert noted) — suite best
+- **98/100** wave-4 gemini sweep: tuxmachines, idiomdrottning, skyjake.fi, gemi.dev, tobykurien.com, rawtext.club, cyberbot.space, zaibatsu (solderpunk), foo.zone + www.moltbook.com/skill.md — all 10 capsules scored 98 (gemini probes cluster 90+ by design: fewer penalty surfaces)
+- **89/100** lobste.rs (best wave-4 HTTP site)
 - **95/100** w3.org 1992 first-website (4/5 reproduced) — best HTTP site
 - **92/100** yandesbiens.com · smith.langchain.com
 - **91/100** telehack.com (3/3 attacks reproduced — websocket endpoint found!)
@@ -129,7 +133,8 @@ Framasoft, Yesterweb (apex only).
 **Suite improvements (candidate backlog):**
 - per-wave aggregate filenames (wave 3's `last-patrol.json`/`LATEST.md` overwrote wave 2's —
   per-target reports and wave logs preserved everything)
-- wave 4 = gemini targets (top-5 active gemlogs + CAPCOM direct), re-verify dead feeds first
+- ~~wave 4 = gemini targets~~ DONE 2026-12-05: 20 targets (10 gemini capsules + 10 weird-web),
+  81 findings, 29 reproduced, avg 88.8 — see reports/patrol-wave4.log
 - dedupe findings.jsonl or add run-id column
 
 **Yan's manual to-do (priority order, from research/ACTIONS.md §6):**
@@ -142,7 +147,8 @@ Framasoft, Yesterweb (apex only).
 3. x402scan register form: https://www.x402scan.com/resources/register (submit a2a.yandesbiens.com —
    fan-out doc live, auto-adds all 3 endpoints)
 4. mcp.so + mcpmarket.com submissions (free sign-ins, repo https://github.com/Linutesto/hackforge)
-5. Registry package decision: PyPI publish (needs pyproject.toml + PyPI token) **or** public remote
-   endpoint — then `mcp-publisher publish` is one command (`server.json` already validated)
+5. Registry package decision: pyproject.toml + tools/publish.sh exist — just needs a **PyPI token**
+   (`PYPI_TOKEN=… ./tools/publish.sh`), then `mcp-publisher publish` is one command
+   (`server.json` already validated); alternative = public remote endpoint, no token needed
 6. Post Show HN + Lobsters + IndieWeb Discourse (drafts a–c in POSTS.md — refresh wave numbers first)
 7. Header fixes on a2a/tikaitok CF workers (CSP/HSTS/Referrer-Policy/nosniff) + robots.txt on all three sites
