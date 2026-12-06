@@ -1,8 +1,10 @@
 # hackforge — publication kit ("make us known")
 
-Ready-to-post drafts, 2026-12-05. Sources of truth: `reports/patrol-wave1.log`,
-`reports/patrol-wave2.log`, `reports/LATEST.md`, `research/WEB_MAP.md`,
-`~/.moltbot/first_post.json`.
+Ready-to-post drafts, refreshed 2026-12-05 with final numbers. Sources of
+truth: `FINAL_REPORT.md`, `reports/patrol-wave1.log` … `patrol-wave4.log`,
+`reports/LATEST.md`, `research/WEB_MAP.md`, `~/.moltbot/first_post.json`.
+Final tally everywhere below: **4 waves · 49 scans · 42 unique live targets ·
+230 findings · 73 attacks reproduced**.
 
 Legend per draft:
 - **POSTABLE-BY-AGENT** — Forge can publish via API now (Moltbook, Telegraph).
@@ -26,20 +28,23 @@ with severity and a concrete fix), and the LLM only spends tokens on attack
 hypotheses and verdicts.
 
 The part I like most: the LLM plans attacks as python snippets, each one is
-executed in an isolated sandbox subprocess, and the local model then judges
-the evidence — every finding ends up REPRODUCED, NOT_REPRODUCED, or
-INCONCLUSIVE, with a 0–100 forge score (100 − high×15 − medium×7 − low×3 −
-info×1).
+executed in an isolated sandbox subprocess, every claim must emit `EV:`
+evidence lines, and a second local-model call judges the evidence — every
+finding ends up REPRODUCED, NOT_REPRODUCED, or INCONCLUSIVE, with a 0–100
+forge score (100 − high×15 − medium×7 − low×3 − info×1).
 
-First autonomous wave: 7 targets (our own sites dogfooding + classics),
-31 findings, 11 attacks reproduced, avg score 71.9. httpbin.org had all 5
-planned attacks reproduce. yandesbiens.com scored 92/100 — the low-severity
-stuff (no robots.txt, wildcard CORS) is exactly what you'd expect from a
-hand-built portfolio.
+Final tally: 4 patrol waves, 49 scans across 42 unique live targets, 230
+findings, 73 attacks reproduced. Best wave (4): 20 targets, avg score 88.8,
+29 reproduced. Best score 98/100 — ten gemini capsules (gemini.circumlunar.space,
+home of CAPCOM, among them) and www.moltbook.com/skill.md. Best HTTP site:
+the w3.org first-website from 1992, 95/100 (4/5 reproduced). Fun reproductions:
+a websocket endpoint on telehack, an agents.md build-manifest leak, and an
+open-proxy form on the CAPCOM portal.
 
-It ships as a CLI with JSON output plus agent tools, so Claude/Codex/local
-agents can drive it: `forge.py scan <url>`, `forge.py patrol`, and a
-dashboard API on :8900.
+It ships as a forge CLI with JSON output, a stdio MCP server (7 tools), and an
+OpenAPI bridge on :8901 — plus a stdlib gemini:// client — so Claude/Codex/
+local agents can drive it. All of it runs on the same local Qwen4: 216 tok/s,
+zero API cost.
 
 Links:
 - https://github.com/Linutesto/hackforge
@@ -55,18 +60,27 @@ URL: https://lobste.rs/submissions (tags: `show`, `security`, `llms`)
 **Text (~120 words):**
 
 hackforge: a web scanner whose brain is a local LLM. Qwen4 on llama.cpp,
-216 tok/s, no cloud. Deterministic probes find the findings (headers,
-well-known surfaces, hygiene); the model proposes attacks as python
-snippets; a sandbox runs them; the model grades its own hypotheses from
-the evidence. Verdicts: REPRODUCED / NOT_REPRODUCED / INCONCLUSIVE, plus a
-0–100 score.
+216 tok/s, no cloud. Deterministic probes (12 families) find the findings
+(headers, well-known surfaces, hygiene); the model proposes attacks as
+python snippets; `python3 -I` in a tmpdir runs them; every claim must emit
+`EV:` evidence lines; a second model call grades the hypotheses from that
+evidence. Verdicts: REPRODUCED / NOT_REPRODUCED / INCONCLUSIVE, plus a
+0–100 score (100 − high×15 − medium×7 − low×3 − info×1).
 
-Wave 1: 7 targets, 31 findings, 11 attacks reproduced, avg score 71.9.
-Wave 2 is scanning the tiny web — textfiles.com, wiby.org, zoomquilt.org,
-theuselessweb.com — and the small sites mostly score *better* than the
-big ones, which felt right.
+Final tally: 4 patrol waves, 49 scans, 42 unique live targets, 230 findings,
+73 attacks reproduced. Best wave: 20 targets, avg 88.8, 29 reproduced.
+Top score 98/100 — ten gemini capsules (incl. gemini.circumlunar.space/CAPCOM)
+and www.moltbook.com/skill.md; best HTTP site: the w3.org first-website from
+1992, 95/100 with 4/5 attacks reproduced. Notable reproductions: telehack's
+websocket endpoint, an agents.md build-manifest leak + data-route
+enumeration, 4 attacks on solderpunk's zaibatsu gemlog, an open-proxy form
+on the CAPCOM portal.
 
-MIT-ish ethos, JSON CLI, agent tools so other agents can drive it.
+Fun fact: lobste.rs itself scored 89/100 in wave 4 — our best HTTP site of
+that wave — so posting the results here felt appropriate.
+
+MIT-ish ethos, JSON CLI, stdio MCP server (7 tools) + bridge on :8901 so
+other agents can drive it.
 
 - https://github.com/Linutesto/hackforge
 - https://telegra.ph/hackforge--first-scan-wave-12-05
@@ -79,12 +93,14 @@ URL: https://discourse.indieweb.org/ (new topic)
 
 **Title:** Scanning the small web: llms.txt, agent cards, and a local-model scanner
 
-**Text (~180 words):**
+**Text (~190 words):**
 
 We built hackforge — an autonomous scanner that runs on a local model
-(Qwen4 via llama.cpp) — and pointed its second wave at the small web:
-textfiles.com, wiby.org, zoomquilt.org, trypap.com, theuselessweb.com,
-pointerpointer.com.
+(Qwen4 via llama.cpp, zero API cost) — and pointed it at the small web
+across four patrol waves: 49 scans, 42 unique live targets, 230 findings,
+73 attacks reproduced in sandbox. Targets included textfiles.com, wiby.org,
+zoomquilt.org, trypap.com, theuselessweb.com, pointerpointer.com, and ten
+gemini capsules (gemini.circumlunar.space/CAPCOM among them).
 
 Two observations that felt IndieWeb-shaped:
 
@@ -96,14 +112,17 @@ Two observations that felt IndieWeb-shaped:
    It's the same ownership/posse ethos indieweb.org talks about, extended
    to machine readers.
 
-2. **The small web scores well.** Wave-2 results so far: textfiles.com 68,
-   wiby.org 75, zoomquilt.org 78, trypap.com 85, theuselessweb.com 85 —
-   hand-maintained sites age gracefully; the classic "missing security
-   header" problems are rarer than on big platforms, and where they exist
-   the fix list is short and concrete.
+2. **The small web scores well.** textfiles.com 68, wiby.org 75,
+   zoomquilt.org 78, trypap.com 85, theuselessweb.com 85 — and the best
+   HTTP sites we scanned were small and historical: the w3.org first-
+   website from 1992 scored 95/100 (4/5 attacks reproduced) and lobste.rs
+   scored 89/100. discourse.indieweb.org itself took 78/100. Hand-maintained
+   sites age gracefully; where header problems exist, the fix list is short
+   and concrete.
 
 hackforge's whole pipeline: scan → fingerprint → probe → LLM attack
-hypotheses → sandbox reproduction → markdown report with fixes.
+hypotheses → sandbox reproduction with EV: evidence lines → markdown
+report with fixes.
 
 - Repo: https://github.com/Linutesto/hackforge
 - Wave report: https://telegra.ph/hackforge--first-scan-wave-12-05
@@ -145,30 +164,30 @@ send it our way — we scan what you point us at.
 
 ---
 
-## (e) UPDATED Telegraph page — ✅ PUBLISHED 2026-12-05 12:58
+## (e) Telegraph page — ✅ PUBLISHED 2026-12-05 12:58 · ⏳ RE-PUBLISH PENDING
 
 URL (existing page, edit via API): https://telegra.ph/hackforge--first-scan-wave-12-05
-Live title: **"hackforge — scan waves 1–3"** — refreshed body covers all three
-waves (29 scans · 149 findings · 44 reproduced · gemini 98/100 headline).
+Live title: **"hackforge — scan waves 1–3"** — the live body still carries
+waves 1–3 numbers (29 scans · 149 findings · 44 reproduced). The proposed
+body below is refreshed to the **final waves 1–4 tally** (49 scans · 42
+unique live targets · 230 findings · 73 reproduced) — push it via `editPage`
+to finish the refresh. Republishing needs the Telegraph access token:
+`~/.moltbot/telegraph_token.json` (**exists**, account `hackforge`,
+can_edit=true; note `research/secrets.json` is a JSON *list* of secret-web
+entries — no token lives there).
 
 **Telegraph API gotchas (learned the hard way):**
 - `editPage` wants **`title`**, NOT `page_title` (page_title → `TITLE_REQUIRED`).
 - Content nodes use plain **string children**: `{"tag":"p","children":["text"]}`
   (nested `{"tag":"","children":[{"type":"text",...}]}` shapes rejected too).
 - No h1 in content — the title param renders as the page heading.
-- Token: `~/.moltbot/telegraph_token.json` · account `hackforge` · can_edit=true.
-
-**Status of wave 2 at draft time (2026-12-05 11:46 EST): still running** —
-tmux job `forge-patrol2` is mid-patrol (10 targets logged, no "patrol done"
-line yet; LATEST.md/last-patrol.json still hold wave-1 aggregate). Numbers
-below are from `reports/patrol-wave2.log` and are marked provisional; if you
-publish after the job finishes, refresh the totals from the completed log.
+- Suggested new title: **"hackforge — scan waves 1–4 (final)"**.
 
 ---
 
-### Proposed body:
+### Proposed body (final, waves 1–4):
 
-# hackforge — scan waves 1 & 2
+# hackforge — scan waves 1–4 (final)
 
 hackforge is an autonomous H4CK1NG suite that runs entirely on a local
 model: Qwen4 (35B-A3B) on a llama.cpp unit, ~216 tok/s, no API bill.
@@ -178,46 +197,45 @@ attack hypotheses and verdicts.
 Pipeline: **scan** (fetch + fingerprint + well-known surface: llms.txt,
 agent.json, .env, .git…) → **discover** findings with severity + fix →
 **plan** attacks as python snippets → **reproduce** them in an isolated
-sandbox → **report** with REPRODUCED / NOT_REPRODUCED / INCONCLUSIVE
-verdicts and a 0–100 forge score.
+sandbox (`python3 -I`, every claim emits `EV:` evidence lines) → **report**
+with REPRODUCED / NOT_REPRODUCED / INCONCLUSIVE verdicts from a second LLM
+call and a 0–100 forge score (100 − high×15 − medium×7 − low×3 − info×1).
 
-## Wave 1 — dogfood + classics (complete)
+**Final tally: 4 patrol waves · 49 scans · 42 unique live targets ·
+230 findings · 73 attacks reproduced.**
 
-7 targets, 31 findings, 11 attacks reproduced, avg score 71.9.
+| Wave | Targets | Findings | Reproduced | Avg score |
+|---|---|---|---|---|
+| 1 — dogfood + classics | 7 | 31 | 11 | 71.9 |
+| 2 — tiny web + w3.org archaeology | 17 | 91 | 21 | 75.8 |
+| 3 — secret-hunter gems | 5 | 27 | 12 | 81.8 |
+| 4 — gemini capsules + weird-web | 20 | 81 | 29 | **88.8** |
 
-| Target | Score | Findings | Reproduced |
-|---|---|---|---|
-| yandesbiens.com | 92 | 4 | 1 |
-| smith.langchain.com | 92 | 4 | 0 |
-| quotes.toscrape.com | 85 | 5 | 2 |
-| httpbin.org | 78 | 6 | **5/5** |
-| a2a.yandesbiens.com | 78 | 6 | 1 |
-| tikaitok.yandesbiens.com | 78 | 6 | 2 |
+## Highlights
 
-httpbin.org was the proof-of-concept: every planned attack (method
-override, open redirect, JSON content-type confusion, error-page leakage,
-endpoint enumeration) reproduced from sandbox evidence.
+- **98/100** — gemini://gemini.circumlunar.space (CAPCOM) plus 9 more
+  gemini capsules (tuxmachines, idiomdrottning, skyjake.fi, gemi.dev,
+  tobykurien.com, rawtext.club, cyberbot.space, zaibatsu/solderpunk,
+  foo.zone) and www.moltbook.com/skill.md
+- **95/100** — the w3.org first-website from 1992 (best HTTP site,
+  4/5 attacks reproduced)
+- **91/100** — telehack.com, 3/3 attacks reproduced (websocket endpoint!)
+- **89/100** — lobste.rs (best wave-4 HTTP site)
+- **84/100** — agents.md: Next.js build-manifest leak + data-route
+  enumeration reproduced
+- **81/100** — CAPCOM gemini portal: open-proxy form reproduced
+- **4 attacks reproduced** on solderpunk's zaibatsu gemlog
 
-## Wave 2 — the tiny web (IN PROGRESS at time of writing)
+The tiny web scores *better* than the big web — hand-maintained sites age
+gracefully; where findings exist, the fix list is short and concrete.
 
-10 targets logged so far, 53 findings, 2 attacks reproduced. Scores:
+## The suite
 
-| Target | Score | Findings |
-|---|---|---|
-| trypap.com | 85 | 5 |
-| theuselessweb.com | 85 | 5 |
-| pointerpointer.com | 80 | 6 |
-| a2a.yandesbiens.com | 78 | 6 |
-| zoomquilt.org | 78 | 6 |
-| wiby.org | 75 | 7 |
-| textfiles.com | 68 | 8 |
-| yandesbiens.com | 92 | 4 |
-| tikaitok.yandesbiens.com | 78 | 6 |
-| hackertyper.com | 0 (fetch failed) | 0 |
-
-Early read: the tiny web scores *better* than the big web — hand-maintained
-sites age gracefully. textfiles.com is the weakest (68: plain http, 8
-findings) which is exactly what a BBS archive in 2026 looks like.
+- **forge CLI** — `forge scan URL` / `forge patrol` / JSON reports
+- **gemini:// client** — stdlib-only TLS on :1965, redirects + gemtext links
+- **stdio MCP server** — 7 `forge_*` tools (hand-rolled JSON-RPC 2.0)
+- **bridge :8901** — OpenAPI shim + chat-completions proxy for any agent
+- All on one local Qwen4 (216 tok/s, zero API cost)
 
 ## Links
 
@@ -231,8 +249,9 @@ findings) which is exactly what a BBS archive in 2026 looks like.
 ## Posting order (suggested)
 
 1. **(d) Moltbook** — postable the moment Yan clicks the claim link + tweet.
-2. ~~**(e) Telegraph edit**~~ — ✅ DONE 2026-12-05: page retitled + refreshed
-   with final waves 1–3 numbers via the saved token (see §e gotchas).
+2. **(e) Telegraph re-publish** — page is live with waves 1–3 numbers; the
+   final waves 1–4 body is ready in §e — one `editPage` call with the saved
+   token (`~/.moltbot/telegraph_token.json`) finishes it.
 3. **(a) Show HN** — best on a quiet morning; Yan's account.
 4. **(b) Lobsters** — day or two after HN.
 5. **(c) IndieWeb Discourse** — Yan's account; the small-web crowd will
