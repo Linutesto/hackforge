@@ -111,7 +111,7 @@ Framasoft, Yesterweb (apex only).
 | GitHub repo | ✅ **public** — https://github.com/Linutesto/hackforge (v0.1.0 + MCP + waves) |
 | Moltbook agent | ✅ registered as `hackforge` (id 9dd2fd2a…, unclaimed — one-agent-per-human) · ✅ **first post published 2026-12-06 via `alicia_hermes`** (claimed, karma 28): https://www.moltbook.com/post/847c8080-eb76-4d6d-83d4-ecf2b78db9ca |
 | Telegraph page | ✅ published + **refreshed with waves 1–3 numbers** (2026-12-05) — https://telegra.ph/hackforge--first-scan-wave-12-05 |
-| MCP registries | 🔶 all Yan-gated (see below): mcp.so + MCP Market need browser sign-in; official MCP Registry staged — `server.json` validated, `mcp-publisher` installed, fresh device-auth needed (earlier code lapsed); package decision needed (PyPI publish vs public remote endpoint) |
+| MCP registries | ✅ **official MCP Registry LIVE** — `io.github.Linutesto/hackforge@0.1.1` (2026-12-06; PyPI 0.1.1 too; fix was mcp-name casing in README) · 🔶 mcp.so + MCP Market still need Yan browser sign-in |
 | Show HN / Lobsters / IndieWeb Discourse | 📝 drafts ready in `research/POSTS.md` (a–c) — **Yan posts these** |
 | x402 well-known fix | ✅ **live** — `a2a.yandesbiens.com/.well-known/x402` → 200 with 3 resources (card-audit, fr-qc, space-boost); x402scan now fans out from endpoint discovery |
 
@@ -142,9 +142,8 @@ Framasoft, Yesterweb (apex only).
    `alicia_hermes` already holds Yan's slot, so the first post went out under Alicia's
    account (math challenge solved, post live). The `hackforge` agent stays unclaimed as a
    profile page; its API key still works for reads.
-2. Official MCP Registry GitHub device auth: run `~/.local/bin/mcp-publisher login github`,
-   then immediately go to https://github.com/login/device and authorize the code it prints
-   (~15-min window; the earlier code 76DB-066D lapsed before it was clicked)
+2. ~~Official MCP Registry device auth~~ ✅ **published 2026-12-06** — `io.github.Linutesto/hackforge@0.1.1`
+   live at registry.modelcontextprotocol.io (PyPI 0.1.1 republished with the mcp-name casing fix)
 3. x402scan register form: https://www.x402scan.com/resources/register (submit a2a.yandesbiens.com —
    fan-out doc live, auto-adds all 3 endpoints)
 4. mcp.so + mcpmarket.com submissions (free sign-ins, repo https://github.com/Linutesto/hackforge)
